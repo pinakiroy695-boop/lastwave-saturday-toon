@@ -1,5 +1,5 @@
 /* ============================================================================
-   SATURDAY TOON 2.6.4 — theme script for LastWave (apiVersion 1)
+   SATURDAY TOON 2.6.5 — theme script for LastWave (apiVersion 1)
    ----------------------------------------------------------------------------
    Runs as a function body: LastWave and pluginId are in scope.
    Builds: hand-drawn icon pack, film-strip player bar, Home stage (Toon-O-Vision
@@ -21,6 +21,8 @@ return (function () {
   var rafId = 0;
   var miniSyncRaf = 0;
   var mqRemove = null;
+  var scrolling = false;
+  var scrollTimer = 0;
 
   /* Fonts: heavy retro cartoon display, comic shout, hand-lettered UI and a TV OSD mono. */
   var FONT_LINK_ID = 'saturday-toon-fonts';
@@ -1218,6 +1220,38 @@ return (function () {
   var mini = { root: null, scrub: null, queued: false };
   var settingsEl = null;
 
+  function toggleStudioSettings(open) {
+    if (!studio.root) return;
+    var panel = studio.root.querySelector('[data-toon="studio-settings-panel"]');
+    var backdrop = studio.root.querySelector('[data-toon="studio-settings-backdrop"]');
+    if (!panel) return;
+    var shouldOpen = (open === undefined) ? !panel.classList.contains('is-open') : !!open;
+    panel.classList.toggle('is-open', shouldOpen);
+    panel.setAttribute('aria-hidden', shouldOpen ? 'false' : 'true');
+    if (backdrop) backdrop.classList.toggle('is-visible', shouldOpen);
+    studio.root.classList.toggle('toon-studio-settings-open', shouldOpen);
+    if (!shouldOpen) {
+      try { document.removeEventListener('click', hideSettingsOnOutsideClick); } catch (_) {}
+      try { document.removeEventListener('keydown', onStudioSettingsEsc); } catch (_) {}
+    } else {
+      try { document.addEventListener('click', hideSettingsOnOutsideClick); } catch (_) {}
+      try { document.addEventListener('keydown', onStudioSettingsEsc); } catch (_) {}
+    }
+  }
+
+  function onStudioSettingsEsc(e) {
+    if (e && e.key === 'Escape') toggleStudioSettings(false);
+  }
+
+  function hideSettingsOnOutsideClick(e) {
+    var backdrop = document.querySelector('[data-toon="studio-settings-backdrop"]');
+    var panel = document.querySelector('[data-toon="studio-settings-panel"]');
+    if (!backdrop || !panel) return;
+    if (e.target === backdrop) {
+      toggleStudioSettings(false);
+    }
+  }
+
   /* --------------------------------------------------------------------------
      Transport sync (play/pause/like/shuffle/repeat) for any mounted root
      -------------------------------------------------------------------------- */
@@ -1883,6 +1917,7 @@ return (function () {
     document.body.classList.add('toon-mini-custom');
     mini.scrub = makeScrub(el);
     wireActions(el);
+    bindActionsDirect(el);
     applyPrefs();
     miniPart.syncTrack(currentTrack);
     miniPart.syncState();
@@ -2220,6 +2255,7 @@ return (function () {
     }
 
     var still = perfMode() || reducedMotion();
+    if (scrolling) return;
     if (still) {
       if (!staticDirty || !eqTargets.length) return;
       if (now - lastDrawAt < 120) return;
@@ -2236,6 +2272,7 @@ return (function () {
     /* Draw on every screen frame (60 fps on a 60 Hz screen). */
     var dt = lastDrawAt ? Math.min(100, Math.max(1, now - lastDrawAt)) : 16.7;
     lastDrawAt = now;
+    if (scrolling) return;
     syncScrubber(now);
     if (!eqTargets.length) return;
     if (now - spectrum.lastAt > 220) decaySpectrum(dt);
@@ -2266,25 +2303,10 @@ return (function () {
   /* --------------------------------------------------------------------------
      Action wiring (event delegation per mounted root)
      -------------------------------------------------------------------------- */
-  function wireActions(rootEl) {
-    rootEl.addEventListener('click', function (e) {
-      var el = e.target && e.target.closest ? e.target.closest('[data-toon-nav], [data-toon]') : null;
-      if (!el || !rootEl.contains(el)) return;
+  function handleDataToon(act, rootEl, el) {
+    var p = LastWave && LastWave.player;
 
-      var nav = el.getAttribute('data-toon-nav');
-      if (nav) {
-        e.preventDefault();
-        try {
-          if (LastWave && LastWave.nav && LastWave.nav.navigate) LastWave.nav.navigate(nav);
-        } catch (_) {}
-        return;
-      }
-
-      var act = el.getAttribute('data-toon');
-      if (!act) return;
-      var p = LastWave && LastWave.player;
-
-      switch (act) {
+    switch (act) {
         case 'play':
         case 'tv-play': {
           var wantPlay = !readPlaying();
@@ -2433,10 +2455,68 @@ return (function () {
         case 'close':
           if (!miniClickNative(['Close mini player', 'Close'])) miniInvoke('plugin:window:close');
           break;
+        case 'studio-settings':
+          toggleStudioSettings(true);
+          break;
+        case 'studio-settings-close':
+          toggleStudioSettings(false);
+          break;
+        case 'studio-settings-backdrop':
+          toggleStudioSettings(false);
+          break;
         default:
           break;
       }
+  }
+
+  /* --------------------------------------------------------------------------
+     Action wiring (event delegation per mounted root)
+     -------------------------------------------------------------------------- */
+  function wireActions(rootEl) {
+    rootEl.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('[data-toon-nav], [data-toon]') : null;
+      if (!el || !rootEl.contains(el)) return;
+
+      var nav = el.getAttribute('data-toon-nav');
+      if (nav) {
+        e.preventDefault();
+        try {
+          if (LastWave && LastWave.nav && LastWave.nav.navigate) LastWave.nav.navigate(nav);
+        } catch (_) {}
+        return;
+      }
+
+      var act = el.getAttribute('data-toon');
+      if (!act) return;
+      handleDataToon(act, rootEl, el);
     });
+  }
+
+  /* --------------------------------------------------------------------------
+     Direct action binding (fallback for unreliable delegation)
+     -------------------------------------------------------------------------- */
+  function bindActionsDirect(rootEl) {
+    try {
+      var els = rootEl.querySelectorAll('[data-toon-nav], [data-toon]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.dataset && el.dataset.toonBound === '1') continue;
+        if (el.dataset) el.dataset.toonBound = '1';
+        el.addEventListener('click', function (e) {
+          try { e.stopPropagation(); } catch (_) {}
+          var nav = this.getAttribute('data-toon-nav');
+          if (nav) {
+            e.preventDefault();
+            try {
+              if (LastWave && LastWave.nav && LastWave.nav.navigate) LastWave.nav.navigate(nav);
+            } catch (_) {}
+            return;
+          }
+          var act = this.getAttribute('data-toon');
+          if (act) handleDataToon(act, rootEl, this);
+        });
+      }
+    } catch (_) {}
   }
 
   /* --------------------------------------------------------------------------
@@ -2543,6 +2623,7 @@ return (function () {
     bar.root = el;
     bar.scrub = makeScrub(el);
     wireActions(el);
+    bindActionsDirect(el);
 
     var offEq = addEqTarget(el.querySelector('[data-toon="eq-canvas"]'), 16, null);
 
@@ -2639,7 +2720,15 @@ return (function () {
       homeScrub = makeScrub(homeStage);
       wireActions(homeStage);
       wireFlipProp(homeStage);
+    } else if (!homeStage.dataset || !homeStage.dataset.toonWired) {
+      wireActions(homeStage);
+      if (homeStage.dataset) homeStage.dataset.toonWired = '1';
     }
+
+    if (homeStage.dataset) homeStage.dataset.toonWired = '1';
+
+    /* Direct click binding on all home controls (more reliable than delegation). */
+    bindActionsDirect(homeStage);
 
     home.insertBefore(homeStage, home.firstChild);
     applyPrefs();
@@ -2671,6 +2760,7 @@ return (function () {
       navBtn('/library', 'Library', ICONS.library) +
       navBtn('/liked', 'Liked Songs', ICONS.heart) +
       navBtn('/stats', 'Stats', ICONS.stats) +
+      '<button type="button" class="toon-nav-btn" data-toon="studio-settings" aria-label="Picture settings" title="Picture settings">' + ICONS.settings + '</button>' +
       '</nav>' +
       '</header>' +
       tickerMarkup() +
@@ -2700,9 +2790,13 @@ return (function () {
       chipRowMarkup() +
       '</section>' +
       eqPanelMarkup('STAGE EQ', 'Stage ink equalizer', true) +
-      '<section class="toon-panel toon-anim" aria-label="Picture settings">' +
-      '<div class="toon-panel-head">' +
+      '</div>' +
+      '</div>' +
+      '<div class="toon-studio-settings-backdrop" data-toon="studio-settings-backdrop"></div>' +
+      '<aside class="toon-studio-settings-panel" data-toon="studio-settings-panel" aria-hidden="true">' +
+      '<div class="toon-studio-settings-head">' +
       '<h2 class="toon-panel-title">' + ICONS.settings + ' PICTURE SETTINGS</h2>' +
+      '<button type="button" class="toon-round-btn" data-toon="studio-settings-close" aria-label="Close settings" title="Close settings">' + ICONS.close + '</button>' +
       '</div>' +
       '<div class="toon-switch-list">' +
       switchRow('wiggle', 'Line boil', 'Wobbly lines and floating doodles') +
@@ -2711,9 +2805,7 @@ return (function () {
       switchRow('cursor', 'Ink cursors', 'Hand-drawn arrow, pointing glove and ink text cursor') +
       switchRow('inkArt', 'Ink-only artwork', 'Show covers in black and white') +
       '</div>' +
-      '</section>' +
-      '</div>' +
-      '</div>' +
+      '</aside>' +
       '<section class="toon-panel toon-studio-queue toon-anim" aria-label="The queue">' +
       '<div class="toon-panel-head">' +
       '<h2 class="toon-panel-title">' + ICONS.queue + ' THE QUEUE</h2>' +
@@ -2741,6 +2833,7 @@ return (function () {
             studio.root = rootEl;
             studio.scrub = makeScrub(rootEl);
             wireActions(rootEl);
+            bindActionsDirect(rootEl);
             wireFlipProp(rootEl);
             var offEq = addEqTarget(rootEl.querySelector('[data-toon="eq-canvas"]'), 48, rootEl);
             applyPrefs();
@@ -2875,6 +2968,7 @@ return (function () {
         '<p class="toon-np-deck"></p>' +
         '<div class="toon-np-byline"><span class="toon-np-by"></span><span class="toon-np-run"></span><span class="toon-np-date"></span></div>';
       wireActions(head);
+      bindActionsDirect(head);
       var cap = document.createElement('p');
       cap.className = 'toon-np-cap';
       box.appendChild(head);
@@ -2918,6 +3012,7 @@ return (function () {
     if (!settingsEl) {
       settingsEl = buildSettingsCard();
       wireActions(settingsEl);
+      bindActionsDirect(settingsEl);
     }
     if (settingsEl.parentNode) settingsEl.parentNode.removeChild(settingsEl);
 
@@ -3243,11 +3338,29 @@ return (function () {
         if (typeof offVariant === 'function') unsubs.push(offVariant);
       }
     } catch (_) {}
+
+    /* Pause heavy work while the page is scrolling. */
+    try {
+      var onScroll = function () {
+        scrolling = true;
+        document.body.classList.add('toon-scrolling');
+        if (scrollTimer) clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(function () {
+          scrolling = false;
+          document.body.classList.remove('toon-scrolling');
+        }, 180);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true, capture: true });
+      cleanups.push(function () {
+        try { window.removeEventListener('scroll', onScroll, { capture: true }); } catch (_) {}
+      });
+    } catch (_) {}
   }
 
   var ticks = 0;
   function tick() {
     if (disposed || document.hidden) return;
+    if (scrolling) return;
     ticks++;
     try {
       var t = readTrack();
@@ -3325,7 +3438,7 @@ return (function () {
         if (disposed || shellScanRaf) return;
         shellScanRaf = requestAnimationFrame(function () {
           shellScanRaf = 0;
-          if (disposed) return;
+          if (disposed || scrolling) return;
           ensureHomeStage();
           ensureSettingsCard();
           ensureNowPlaying(false);
