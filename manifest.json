@@ -1,0 +1,74 @@
+{
+  "id": "saturday-toon",
+  "name": "Saturday Toon",
+  "type": "theme",
+  "version": "2.6.4",
+  "apiVersion": 1,
+  "minAppVersion": "3.0.0",
+  "author": {
+    "name": "pinakiroy695-boop",
+    "github": "pinakiroy695-boop"
+  },
+  "description": "Hand-inked 90s Saturday-morning cartoon theme in black, white and newsprint: Bowlby One SC / Bangers / Kalam / Space Mono lettering, a baked doodle wallpaper, a comic-book masthead, ticker and Toon-O-Vision TV card on Home with test card and film-leader countdown, a Toon Stage page (/app/saturday-toon) with a TV-guide queue and 48-band ink equalizer, a centred film-strip player bar with a cartoon loading animation, a like button on Now Playing, a pocket-TV mini player, hand-drawn icons, hand-inked custom cursors, smooth 60 fps motion and a 60 fps ink visualizer, and three paper stocks. Covers keep their original colours; only the TV broadcast is black and white.",
+  "tags": [
+    "90s",
+    "cartoon",
+    "hand-drawn",
+    "monochrome",
+    "black-and-white",
+    "paper",
+    "comic",
+    "tv",
+    "visualizer",
+    "custom-ui",
+    "icon-pack",
+    "mini-player",
+    "queue",
+    "light",
+    "dark"
+  ],
+  "previews": [
+    "previews/home.png",
+    "previews/now-playing.png",
+    "previews/stats.png",
+    "previews/toon-stage.png"
+  ],
+  "swatch": [
+    "#F2EAD6",
+    "#FBF6E8",
+    "#17130F",
+    "#3C332B"
+  ],
+  "variants": [
+    {
+      "id": "ink-paper",
+      "name": "Ink on Paper (Cream)",
+      "swatch": [
+        "#F2EAD6",
+        "#FBF6E8",
+        "#17130F"
+      ]
+    },
+    {
+      "id": "night-reel",
+      "name": "Night Reel (Dark)",
+      "swatch": [
+        "#0F0E0C",
+        "#181613",
+        "#F1EBDB"
+      ]
+    },
+    {
+      "id": "newsprint",
+      "name": "Newsprint (Grey Stock)",
+      "swatch": [
+        "#CFCBC0",
+        "#E2DED3",
+        "#161514"
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-21",
+  "entry": "theme.css",
+  "script": "theme.js"
+}

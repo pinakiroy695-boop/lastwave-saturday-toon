@@ -1,0 +1,6334 @@
+@import url("https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Bangers&family=Kalam:wght@400;700&family=Space+Mono:wght@400;700&display=swap");
+
+/* ============================================================================
+   SATURDAY TOON — a hand-inked 90s Saturday-morning cartoon theme for LastWave
+   ----------------------------------------------------------------------------
+   Ink on paper, black and white, thick wobbly frames, hard offset shadows,
+   film sprockets, halftone dots and a Toon-O-Vision set that plays your music.
+
+   Paper stocks (variants):
+     ink-paper  — cream paper, black ink (default)
+     night-reel — black stock, cream ink
+     newsprint  — grey recycled stock, black ink
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- Paper + ink palette (Ink on Paper) ---------- */
+  --toon-paper: #f2ead6;
+  --toon-paper-deep: #e6dcc3;
+  --toon-card: #fbf6e8;
+  --toon-card-hi: #fffaf0;
+  --toon-ink: #17130f;
+  --toon-ink-soft: #3c332b;
+  --toon-ink-faint: #6e6257;
+  --toon-shadow: #17130f;
+  --toon-ghost: rgba(23, 19, 15, 0.22);
+  --toon-dot: rgba(23, 19, 15, 0.1);
+  --toon-halftone: rgba(23, 19, 15, 0.085);
+  --toon-wash: rgba(23, 19, 15, 0.07);
+  --toon-wash-strong: rgba(23, 19, 15, 0.14);
+  --toon-line-soft: rgba(23, 19, 15, 0.45);
+  --toon-line-subtle: rgba(23, 19, 15, 0.22);
+  --toon-divider: rgba(23, 19, 15, 0.24);
+  --toon-screen: #15120f;
+  --toon-screen-ink: #f2ead6;
+  --toon-screen-dim: rgba(242, 234, 214, 0.28);
+  --toon-screen-scan: rgba(242, 234, 214, 0.07);
+  --toon-grain-opacity: 0.055;
+  --toon-l1: rgba(23, 19, 15, 0.22);
+  --toon-l2: rgba(23, 19, 15, 0.42);
+  --toon-l3: rgba(23, 19, 15, 0.68);
+  --toon-l4: #17130f;
+
+  --toon-accent: var(--toon-ink);
+  --toon-on-accent: var(--toon-card-hi);
+  --toon-accent-wash: var(--toon-wash-strong);
+
+  /* ---------- Type ---------- */
+  --toon-display: "Bowlby One SC", "Arial Black", Impact, sans-serif;
+  --toon-shout: "Bangers", "Bowlby One SC", Impact, cursive;
+  --toon-hand: "Kalam", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  --toon-type: "Space Mono", "Courier New", ui-monospace, monospace;
+
+  /* ---------- Wobbly frame geometry ---------- */
+  --toon-wobble-frame: 18px 8px 20px 10px / 10px 20px 8px 18px;
+  --toon-wobble-frame-sm: 12px 5px 13px 6px / 6px 13px 5px 12px;
+  --toon-wobble-pill: 16px 7px 18px 8px / 8px 18px 7px 16px;
+  --toon-ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* ---------- LastWave tokens ---------- */
+  --lw-bg: var(--toon-paper);
+  --lw-bg-deep: var(--toon-paper-deep);
+  --lw-bg-base: var(--toon-paper);
+  --lw-surface: var(--toon-card);
+  --lw-surface-raised: var(--toon-card-hi);
+  --lw-bg-elevated: var(--toon-card-hi);
+  --lw-surface-hover: var(--toon-wash);
+  --lw-surface-overlay: var(--toon-card-hi);
+  --lw-panel-translucent: var(--toon-card);
+  --lw-dock-translucent: var(--toon-card-hi);
+  --lw-rail-translucent: var(--toon-paper-deep);
+
+  --lw-outline: var(--toon-ink);
+  --lw-outline-soft: var(--toon-line-soft);
+  --lw-outline-subtle: var(--toon-line-subtle);
+  --lw-divider: var(--toon-divider);
+
+  --lw-text-primary: var(--toon-ink);
+  --lw-text-secondary: var(--toon-ink-soft);
+  --lw-text-tertiary: var(--toon-ink-faint);
+
+  --lw-accent: var(--toon-accent);
+  --lw-accent-subtle: var(--toon-accent-wash);
+  --lw-accent-ink: var(--toon-on-accent);
+  --lw-on-accent: var(--toon-on-accent);
+  --lw-focus-ring: var(--toon-ink);
+
+  --lw-wash-hover: var(--toon-wash);
+  --lw-wash-pressed: var(--toon-wash-strong);
+  --lw-scrollbar-thumb: var(--toon-ink-faint);
+  --lw-lyric-ink: var(--toon-ink);
+
+  --lw-success: #2f6b4f;
+  --lw-warn: #8a6a1f;
+  --lw-warning: #8a6a1f;
+  --lw-danger: #8f2a1f;
+
+  --lw-shadow-lift: 3px 3px 0 var(--toon-shadow);
+  --lw-shadow-artwork: 4px 4px 0 var(--toon-shadow);
+  --lw-shadow-panel: -5px 0 0 var(--toon-shadow);
+  --lw-shadow-flyout: 4px 4px 0 var(--toon-shadow);
+  --lw-shadow-modal: 6px 6px 0 var(--toon-shadow);
+  --lw-shadow-transport: none;
+
+  --lw-font-family: var(--toon-hand);
+  --lw-font-display: var(--toon-display);
+  --lw-dock-h: 100px;
+  --toon-wall-size: 512px;
+}
+
+/* ---------- Paper stock: Night Reel (dark) ---------- */
+:root[data-lw-theme-variant="night-reel"] {
+  color-scheme: dark;
+  --toon-paper: #0f0e0c;
+  --toon-paper-deep: #080807;
+  --toon-card: #181613;
+  --toon-card-hi: #211e1a;
+  --toon-ink: #f1ebdb;
+  --toon-ink-soft: #c6bdaf;
+  --toon-ink-faint: #8d8477;
+  --toon-shadow: #000000;
+  --toon-ghost: rgba(241, 235, 219, 0.2);
+  --toon-dot: rgba(241, 235, 219, 0.09);
+  --toon-halftone: rgba(241, 235, 219, 0.06);
+  --toon-wash: rgba(241, 235, 219, 0.07);
+  --toon-wash-strong: rgba(241, 235, 219, 0.14);
+  --toon-line-soft: rgba(241, 235, 219, 0.42);
+  --toon-line-subtle: rgba(241, 235, 219, 0.2);
+  --toon-divider: rgba(241, 235, 219, 0.22);
+  --toon-screen: #050505;
+  --toon-screen-ink: #f1ebdb;
+  --toon-screen-dim: rgba(241, 235, 219, 0.26);
+  --toon-screen-scan: rgba(241, 235, 219, 0.06);
+  --toon-grain-opacity: 0.07;
+  --toon-l1: rgba(241, 235, 219, 0.22);
+  --toon-l2: rgba(241, 235, 219, 0.42);
+  --toon-l3: rgba(241, 235, 219, 0.68);
+  --toon-l4: #f1ebdb;
+}
+
+/* ---------- Paper stock: Newsprint (grey) ---------- */
+:root[data-lw-theme-variant="newsprint"] {
+  color-scheme: light;
+  --toon-paper: #cfcbc0;
+  --toon-paper-deep: #beb9ac;
+  --toon-card: #e2ded3;
+  --toon-card-hi: #ece9e0;
+  --toon-ink: #161514;
+  --toon-ink-soft: #3b3835;
+  --toon-ink-faint: #66625b;
+  --toon-shadow: #161514;
+  --toon-ghost: rgba(22, 21, 20, 0.24);
+  --toon-dot: rgba(22, 21, 20, 0.12);
+  --toon-halftone: rgba(22, 21, 20, 0.1);
+  --toon-wash: rgba(22, 21, 20, 0.07);
+  --toon-wash-strong: rgba(22, 21, 20, 0.15);
+  --toon-line-soft: rgba(22, 21, 20, 0.46);
+  --toon-line-subtle: rgba(22, 21, 20, 0.23);
+  --toon-divider: rgba(22, 21, 20, 0.26);
+  --toon-screen: #141311;
+  --toon-screen-ink: #ece9e0;
+  --toon-screen-dim: rgba(236, 233, 224, 0.28);
+  --toon-screen-scan: rgba(236, 233, 224, 0.07);
+  --toon-grain-opacity: 0.075;
+  --toon-l1: rgba(22, 21, 20, 0.24);
+  --toon-l2: rgba(22, 21, 20, 0.44);
+  --toon-l3: rgba(22, 21, 20, 0.7);
+  --toon-l4: #161514;
+}
+
+/* ============================================================================
+   1. BASE PAPER: background, grain, type, selection, scrollbars
+   ========================================================================== */
+
+html {
+  background: var(--toon-paper) !important;
+}
+
+body {
+  background: var(--toon-paper) !important;
+  color: var(--toon-ink);
+  font-family: var(--toon-hand);
+  -webkit-font-smoothing: antialiased;
+  scrollbar-color: var(--lw-scrollbar-thumb) transparent;
+}
+
+::selection {
+  background: var(--toon-ink);
+  color: var(--toon-card-hi);
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--toon-ink-faint);
+  border: 3px solid var(--toon-paper);
+  border-radius: 8px 4px 8px 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--toon-ink);
+}
+
+/* Film grain: fixed noise sheet that jitters in steps while music plays.
+   Driven by transform + steps only, so it stays cheap. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -160px;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: var(--toon-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  animation: toonGrain 1.1s linear infinite;
+  will-change: transform;
+}
+
+:root[data-toon-grain="off"] body::after {
+  display: none !important;
+}
+
+/* App shell: the baked doodle wallpaper tile (theme.js sets --toon-wall per paper
+   stock). Without the tile (wallpaper off or Performance Mode) it stays plain paper. */
+[data-lw="app-shell"] {
+  background-color: var(--toon-paper) !important;
+  background-image: var(--toon-wall, none) !important;
+  background-size: var(--toon-wall-size, 512px) var(--toon-wall-size, 512px) !important;
+  background-repeat: repeat !important;
+  background-attachment: fixed !important;
+}
+
+[data-lw="main-stage"] {
+  background: transparent !important;
+}
+
+/* Shared hand-inked panel frame */
+[data-lw="hero-header"],
+[data-lw="shelf"],
+[data-lw="plugin-store-card"],
+[data-lw="plugin-detail-view"],
+[data-lw="settings-page"] .settings-tile,
+[data-lw="settings-page"] .shell-panel {
+  background: var(--toon-card-hi) !important;
+  border: 2.5px solid var(--toon-ink) !important;
+  border-radius: var(--toon-wobble-frame) !important;
+  box-shadow: 4px 4px 0 var(--toon-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-lw="shelf"] {
+  padding: 14px 16px 16px !important;
+}
+
+/* ============================================================================
+   2. TITLE BAR + SIDEBAR
+   ========================================================================== */
+
+[data-lw="title-bar"] {
+  background: var(--toon-paper-deep) !important;
+  border-bottom: 3px solid var(--toon-ink) !important;
+  box-shadow: none !important;
+  color: var(--toon-ink) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-lw="title-bar"] button {
+  color: var(--toon-ink) !important;
+  border-radius: 9px 4px 9px 5px !important;
+  transition: background 150ms var(--toon-ease), transform 150ms var(--toon-ease);
+}
+
+@media (hover: hover) {
+  [data-lw="title-bar"] button:hover:not(:disabled) {
+    background: var(--toon-wash-strong) !important;
+    transform: rotate(-2deg);
+  }
+}
+
+[data-lw="title-bar"] button:active:not(:disabled) {
+  transform: translateY(1px) scale(0.96);
+}
+
+[data-lw="title-search"] input,
+[data-lw="title-bar"] input,
+.title-search-input {
+  background: var(--toon-card-hi) !important;
+  color: var(--toon-ink) !important;
+  border: 2.5px solid var(--toon-ink) !important;
+  border-radius: 14px 6px 16px 7px !important;
+  font-family: var(--toon-hand) !important;
+  box-shadow: 2px 2px 0 var(--toon-ghost);
+}
+
+[data-lw="title-search"] input::placeholder,
+[data-lw="title-bar"] input::placeholder,
+.title-search-input::placeholder {
+  color: var(--toon-ink-faint) !important;
+}
+
+[data-lw="sidebar"] {
+  background: var(--toon-paper-deep) !important;
+  border-right: 3px solid var(--toon-ink) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+[data-lw="sidebar-item"] {
+  color: var(--toon-ink-soft) !important;
+  font-family: var(--toon-hand) !important;
+  font-size: 16.5px !important;
+  border: 2px solid transparent !important;
+  border-radius: var(--toon-wobble-frame-sm) !important;
+  transition: background 150ms var(--toon-ease), color 150ms var(--toon-ease), transform 150ms var(--toon-ease);
+}
+
+[data-lw="sidebar-item"] svg {
+  color: inherit !important;
+}
+
+@media (hover: hover) {
+  [data-lw="sidebar-item"]:hover {
+    background: var(--toon-wash) !important;
+    color: var(--toon-ink) !important;
+  }
+}
+
+[data-lw="sidebar-item"][data-active="true"] {
+  background: var(--toon-ink) !important;
+  color: var(--toon-card-hi) !important;
+  border-color: var(--toon-ink) !important;
+  box-shadow: 3px 3px 0 var(--toon-ghost) !important;
+  transform: rotate(-0.6deg);
+}
+
+[data-lw="sidebar-item"][data-active="true"] svg {
+  color: var(--toon-card-hi) !important;
+}
+
+/* ============================================================================
+   3. TYPOGRAPHY + CONTENT PAGES (home shelves, library, stats, settings, store)
+   ========================================================================== */
+
+[data-lw="home-page"],
+[data-lw="stats-page"],
+[data-lw="settings-page"],
+[data-lw="main-stage"] .library-page {
+  padding: clamp(18px, 2.2vw, 30px) clamp(18px, 2.6vw, 38px) 34px !important;
+  color: var(--toon-ink);
+}
+
+[data-lw="home-page"] h1,
+[data-lw="stats-page"] h1,
+[data-lw="settings-page"] h1,
+[data-lw="plugin-store-header"] h1,
+[data-lw="plugin-detail-view"] h1,
+[data-lw="main-stage"] .playlists-heading,
+[data-lw="main-stage"] .page-title,
+[data-lw="main-stage"] .library-page h1,
+[data-lw="main-stage"] > div > h1 {
+  font-family: var(--toon-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.4px !important;
+  color: var(--toon-ink) !important;
+}
+
+[data-lw="home-page"] h2,
+[data-lw="settings-page"] h2,
+[data-lw="stats-page"] h2,
+[data-lw="shelf"] h2,
+[data-lw="plugin-detail-view"] h2 {
+  font-family: var(--toon-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.5px !important;
+  color: var(--toon-ink) !important;
+}
+
+[data-lw="shelf"] > header button,
+[data-lw="shelf"] > div:first-child button {
+  border: 2px solid var(--toon-ink) !important;
+  border-radius: var(--toon-wobble-pill) !important;
+  background: var(--toon-card) !important;
+  color: var(--toon-ink) !important;
+  font-family: var(--toon-hand) !important;
+  box-shadow: 2px 2px 0 var(--toon-ghost);
+}
+
+/* Artwork: ink blockprint frame + hard shadow. Covers keep their own colour. */
+[data-wl="artwork"],
+[data-lw="artwork"] {
+  position: relative;
+  border-radius: 10px 4px 12px 6px !important;
+  border: 2.5px solid var(--toon-ink) !important;
+  box-shadow: 4px 4px 0 var(--toon-shadow) !important;
+  background: var(--toon-paper-deep) !important;
+  overflow: hidden;
+  transition: transform 180ms var(--toon-ease), box-shadow 180ms var(--toon-ease);
+}
+
+/* Album cels on shelves sit in a hand-cut paper mount. The cover is never recoloured. */
+[data-lw="shelf"] [data-lw="artwork"] {
+  padding: 4px !important;
+  background: var(--toon-card-hi) !important;
+}
+
+[data-lw="artwork"] img,
+[data-lw="artwork"] canvas {
+  transition: transform 260ms var(--toon-ease) !important;
+}
+
+@media (hover: hover) {
+  [data-lw="shelf"] [data-lw="artwork"]:hover img,
+  [data-lw="shelf"] [data-lw="artwork"]:hover canvas {
+    transform: scale(1.045);
+  }
+}
+
+/* Ink-only artwork is opt-in (Settings card, Toon Stage). Off by default. */
+:root[data-toon-inkart="on"] [data-lw="artwork"] img,
+:root[data-toon-inkart="on"] [data-lw="artwork"] canvas {
+  filter: grayscale(1) contrast(1.08) !important;
+}
+
+/* Our own images: the bar puck stays in colour, TV screens stay a B&W broadcast. */
+.toon-art {
+  filter: none;
+  background-image: none;
+}
+
+.toon-tv-art,
+.toon-mini-art-img {
+  filter: grayscale(1) contrast(1.1);
+}
+
+:root[data-toon-inkart="on"] .toon-art {
+  filter: grayscale(1) contrast(1.08);
+}
+
+@media (hover: hover) {
+  [data-lw="shelf"] [data-lw="artwork"]:hover {
+    transform: translate(-1px, -2px) rotate(-0.8deg);
+    box-shadow: 6px 6px 0 var(--toon-shadow) !important;
+  }
+}
+
+/* Track rows: ticket strips */
+[data-lw="track-row"] {
+  border-radius: 11px 5px 12px 6px !important;
+  border: 2px solid transparent !important;
+  transition: background 150ms var(--toon-ease), border-color 150ms var(--toon-ease) !important;
+}
+
+@media (hover: hover) {
+  [data-lw="track-row"]:hover {
+    background: var(--toon-wash) !important;
+    border-color: var(--toon-line-subtle) !important;
+  }
+}
+
+[data-lw="track-row"][data-active="true"] {
+  background: var(--toon-wash-strong) !important;
+  border-color: var(--toon-ink) !important;
+  box-shadow: inset 4px 0 0 var(--toon-ink) !important;
+}
+
+[data-lw="track-row"] [data-lw="track-album"] {
+  color: var(--toon-ink-faint) !important;
+}
+
+[data-lw="track-table"] {
+  font-family: var(--toon-hand);
+}
+
+/* Hero header inside album / artist / playlist pages */
+[data-lw="hero-header"] {
+  padding: clamp(16px, 2vw, 26px) !important;
+}
+
+[data-lw="hero-header"] h1 {
+  font-family: var(--toon-display) !important;
+  font-weight: 400 !important;
+  color: var(--toon-ink) !important;
+}
+
+/* ---------- Now Playing (restyled, never replaced: synced lyrics stay) ---------- */
+[data-lw="now-playing"] {
+  background-color: var(--toon-paper) !important;
+  background-image: var(--toon-wall, none) !important;
+  background-size: var(--toon-wall-size, 512px) var(--toon-wall-size, 512px) !important;
+  background-attachment: local !important;
+  color: var(--toon-ink) !important;
+}
+
+[data-lw="now-playing"] .now-title,
+[data-lw="now-playing"] h1 {
+  font-family: var(--toon-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.5px !important;
+  color: var(--toon-ink) !important;
+}
+
+[data-lw="now-playing"] .now-header,
+[data-lw="now-playing"] .now-next,
+[data-lw="now-playing"] .now-label {
+  color: var(--toon-ink-soft) !important;
+}
+
+[data-lw="now-playing"] .now-meta p {
+  color: var(--toon-ink-soft) !important;
+}
+
+[data-lw="now-playing"] :is(.now-cover, [data-lw="artwork"]) {
+  border-radius: var(--toon-wobble-frame) !important;
+  border: 3px solid var(--toon-ink) !important;
+  box-shadow: 8px 8px 0 var(--toon-shadow) !important;
+  overflow: hidden;
+}
+
+[data-lw="now-playing"] .now-cover canvas {
+  border-radius: 0 !important;
+}
+
+[data-lw="now-playing"] .now-actions button {
+  background: var(--toon-card-hi) !important;
+  color: var(--toon-ink) !important;
+  border: 2.5px solid var(--toon-ink) !important;
+  border-radius: var(--toon-wobble-pill) !important;
+  font-family: var(--toon-hand) !important;
+  box-shadow: 3px 3px 0 var(--toon-shadow) !important;
+  transition: transform 150ms var(--toon-ease), box-shadow 150ms var(--toon-ease) !important;
+}
+
+@media (hover: hover) {
+  [data-lw="now-playing"] .now-actions button:hover {
+    transform: translate(-1px, -1px) rotate(-0.8deg);
+    box-shadow: 4px 4px 0 var(--toon-shadow) !important;
+  }
+}
+
+[data-lw="now-playing"] .now-actions button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--toon-shadow) !important;
+}
+
+[data-lw="now-playing"] .now-lyrics,
+[data-lw="now-playing"] .now-empty button {
+  background: var(--toon-card-hi) !important;
+  color: var(--toon-ink) !important;
+  border: 3px solid var(--toon-ink) !important;
+  border-radius: var(--toon-wobble-frame) !important;
+  box-shadow: 5px 5px 0 var(--toon-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ---------- Synced lyrics: active line gets a marker bar ---------- */
+[data-lw="lyrics-view"] {
+  color: var(--toon-ink-faint) !important;
+}
+
+[data-lw="lyrics-view"] *:not(.lw-glyph) {
+  font-family: var(--toon-hand) !important;
+}
+
+[data-lw="lyrics-line"] {
+  color: var(--toon-ink-faint) !important;
+  transition: color 180ms var(--toon-ease) !important;
+}
+
+[data-lw="lyrics-line"]:not([data-active="true"]) .lw-lyric-main {
+  color: inherit !important;
+}
+
+/* Active lyric line: brighter ink only, no highlight box */
+[data-lw="lyrics-line"][data-active="true"] {
+  color: var(--toon-ink) !important;
+  background: transparent !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+[data-lw="lyrics-line"][data-active="true"] .lw-lyric-main {
+  color: var(--toon-ink) !important;
+}
+
+/* ---------- Stats ---------- */
+[data-lw="stats-card"],
+[data-lw="stats-tile"] {
+  background: var(--toon-card-hi) !important;
+  border: 2.5px solid var(--toon-ink) !important;
+  border-radius: var(--toon-wobble-frame) !important;
+  box-shadow: 4px 4px 0 var(--toon-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-lw="stats-tile-value"] {
+  font-family: var(--toon-display) !important;
+  font-weight: 400 !important;
+  color: var(--toon-ink) !important;
+}
+
+[data-lw="stats-bar"] {
+  background: var(--toon-paper-deep) !important;
+  border: 2px solid var(--toon-ink) !important;
+  border-radius: 6px 2px 6px 2px !important;
+}
+
+[data-lw="stats-bar"].today .lw-stat-bar,
+[data-lw="stats-bar"].selected .lw-stat-bar,
+[data-lw="stats-bar"] .selected {
+  background: var(--toon-ink) !important;
+}
+
+[data-lw="stats-rank-bar"],
+[data-lw="stats-genre-bar"] {
+  background: var(--toon-ink) !important;
+  border-radius: 5px 2px 5px 2px !important;
+}
+
+/* Past-year calendar and listening clock.
+   Empty cells stay faint. Busy days use an ink ramp (data-level 0-4).
+   The listening clock fills each cell from the app's --heat value. */
+[data-lw="stats-card"][data-card="past-year"] .cal-cell {
+  border: 1px solid var(--toon-line-subtle) !important;
+  border-radius: 4px 2px 4px 2px !important;
+  background: color-mix(in srgb, var(--toon-ink) 9%, var(--toon-card-hi)) !important;
+}
+
+[data-lw="stats-card"][data-card="past-year"] .cal-cell[data-level="1"] {
+  background: color-mix(in srgb, var(--toon-ink) 30%, var(--toon-card-hi)) !important;
+}
+
+[data-lw="stats-card"][data-card="past-year"] .cal-cell[data-level="2"] {
+  background: color-mix(in srgb, var(--toon-ink) 52%, var(--toon-card-hi)) !important;
+}
+
+[data-lw="stats-card"][data-card="past-year"] .cal-cell[data-level="3"] {
+  background: color-mix(in srgb, var(--toon-ink) 76%, var(--toon-card-hi)) !important;
+}
+
+[data-lw="stats-card"][data-card="past-year"] .cal-cell[data-level="4"] {
+  background: var(--toon-ink) !important;
+}
+
+[data-lw="stats-card"][data-card="past-year"] span.cal-cell {
+  border: 0 !important;
+  border-radius: 3px !important;
+}
+
+[data-lw="stats-cal-cell"]:not(:disabled):hover,
+[data-lw="stats-cal-cell"].today,
+[data-lw="stats-cal-cell"].selected {
+  outline: 2px solid var(--toon-ink) !important;
+  outline-offset: -1px !important;
+}
+
+[data-lw="stats-heat-cell"] {
+  border: 0 !important;
+  padding: 0 !important;
+  border-radius: 4px 2px 4px 2px !important;
+  background: color-mix(
+    in srgb,
+    var(--toon-ink) calc(var(--heat, 0) * 84%),
+    color-mix(in srgb, var(--toon-ink) 10%, var(--toon-card-hi))
+  ) !important;
+  box-shadow: inset 0 0 0 1px var(--toon-line-subtle) !important;
+}
+
+[data-lw="stats-heat-cell"]:not(:disabled):hover,
+[data-lw="stats-heat-cell"].selected {
+  outline: 2px solid var(--toon-ink) !important;
+  outline-offset: -1px !important;
+}
+
+[data-lw="stats-persona"],
+[data-lw="stats-genre"] {
+  color: var(--toon-ink);
+}
+
+[data-lw="stats-persona-meter"] {
+  background: var(--toon-paper-deep) !important;
+  border: 2px solid var(--toon-ink) !important;
+  border-radius: 6px 2px 6px 2px !important;
+  overflow: hidden;
+}
+
+/* ---------- Settings ---------- */
+[data-lw="settings-page"] h2 {
+  margin-top: 4px;
+}
+
+[data-lw="settings-page"] .lw-text-field,
+[data-lw="settings-page"] input,
+[data-lw="settings-page"] select {
+  background: var(--toon-card) !important;
+  color: var(--toon-ink) !important;
+  border: 2.5px solid var(--toon-ink) !important;
+  border-radius: var(--toon-wobble-frame-sm) !important;
+  font-family: var(--toon-hand) !important;
+}
+
+[data-lw="settings-page"] .lw-press {
+  border-radius: var(--toon-wobble-pill) !important;
+}
+
+/* ---------- Plugin Store ---------- */
+[data-lw="plugin-store-card"],
+[data-lw="plugin-detail-view"] {
+  color: var(--toon-ink) !important;
+}
+
+[data-lw="plugin-store-card"] img,
+[data-lw="plugin-detail-view"] img {
+  border-radius: 10px 4px 12px 6px !important;
+  border: 2px solid var(--toon-ink) !important;
+}
+
+/* ============================================================================
+   4. MENUS, DIALOGS, COMMAND PALETTE, TOASTS
+   ========================================================================== */
+
+[data-lw="context-menu"],
+[data-lw="command-palette"],
+.lw-popover,
+dialog {
+  background: var(--toon-card-hi) !important;
+  color: var(--toon-ink) !important;
+  border: 3px solid var(--toon-ink) !important;
+  border-radius: 12px 6px 14px 8px / 8px 14px 6px 12px !important;
+  box-shadow: 5px 5px 0 var(--toon-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-lw="context-menu"] *:not(.lw-glyph),
+[data-lw="command-palette"] *:not(.lw-glyph),
+.lw-popover *:not(.lw-glyph),
+dialog *:not(.lw-glyph) {
+  font-family: var(--toon-hand) !important;
+}
+
+[data-lw="context-menu"] button,
+[data-lw="command-palette"] button,
+.lw-popover button {
+  border-radius: 9px 4px 10px 5px !important;
+  color: var(--toon-ink);
+  transition: background 140ms var(--toon-ease), color 140ms var(--toon-ease);
+}
+
+@media (hover: hover) {
+  [data-lw="context-menu"] button:hover,
+  [data-lw="command-palette"] button:hover,
+  .lw-popover button:hover {
+    background: var(--toon-ink) !important;
+    color: var(--toon-card-hi) !important;
+  }
+}
+
+[data-lw="command-palette"] input,
+dialog input {
+  background: transparent !important;
+  color: var(--toon-ink) !important;
+  font-family: var(--toon-hand) !important;
+}
+
+.lw-tooltip {
+  background: var(--toon-ink) !important;
+  color: var(--toon-card-hi) !important;
+  border: 2px solid var(--toon-ink) !important;
+  border-radius: 8px 4px 8px 4px !important;
+  font-family: var(--toon-hand) !important;
+  box-shadow: 2px 2px 0 var(--toon-ghost) !important;
+}
+
+[data-lw="infobar-host"] *:not(.lw-glyph) {
+  font-family: var(--toon-hand) !important;
+}
+
+[data-lw="infobar-host"] [role="status"],
+[data-lw="infobar-host"] > div > div {
+  background: var(--toon-card-hi) !important;
+  color: var(--toon-ink) !important;
+  border: 2.5px solid var(--toon-ink) !important;
+  border-radius: 12px 6px 13px 7px !important;
+  box-shadow: 4px 4px 0 var(--toon-shadow) !important;
+}
+
+/* ============================================================================
+   5. RIGHT PANELS: queue, equalizer, output (app-owned contents, restyled)
+   ========================================================================== */
+
+[data-lw="queue-panel"],
+[data-lw="equalizer-panel"],
+[data-lw="canvas-panel"] {
+  background: var(--toon-card-hi) !important;
+  color: var(--toon-ink) !important;
+  border-left: 3px solid var(--toon-ink) !important;
+  box-shadow: -5px 0 0 var(--toon-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  font-family: var(--toon-hand) !important;
+}
+
+[data-lw="queue-panel"] h2,
+[data-lw="queue-panel"] h3,
+[data-lw="equalizer-panel"] h2,
+[data-lw="equalizer-panel"] h3,
+[data-lw="canvas-panel"] h2,
+[data-lw="canvas-panel"] h3 {
+  font-family: var(--toon-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.5px !important;
+  color: var(--toon-ink) !important;
+}
+
+[data-lw="queue-panel"] button,
+[data-lw="equalizer-panel"] button,
+[data-lw="canvas-panel"] button {
+  border-radius: 9px 4px 10px 5px !important;
+}
+
+[data-lw="queue-panel"] input[type="range"],
+[data-lw="equalizer-panel"] input[type="range"],
+[data-lw="canvas-panel"] input[type="range"] {
+  accent-color: var(--toon-ink) !important;
+}
+
+/* ============================================================================
+   6. MINI PLAYER — native fallback (used when the custom card is not mounted)
+   ========================================================================== */
+
+[data-lw="mini-player"] {
+  background: var(--toon-card-hi) !important;
+  color: var(--toon-ink) !important;
+  border: 3px solid var(--toon-ink) !important;
+  border-radius: 12px 6px 14px 8px !important;
+  box-shadow: none !important;
+  font-family: var(--toon-hand) !important;
+}
+
+[data-lw="mini-player"] :is(button, span, p, div) {
+  color: inherit;
+}
+
+[data-lw="mini-player"] button {
+  border-radius: 9px 4px 9px 5px !important;
+  transition: background 150ms var(--toon-ease), transform 150ms var(--toon-ease);
+}
+
+@media (hover: hover) {
+  [data-lw="mini-player"] button:hover {
+    background: var(--toon-wash) !important;
+  }
+}
+
+[data-lw="mini-player"] button:active {
+  transform: scale(0.94);
+}
+
+[data-lw="mini-player"] .mini-play {
+  background: var(--toon-ink) !important;
+  color: var(--toon-card-hi) !important;
+  border-radius: 50% !important;
+  box-shadow: 2px 2px 0 var(--toon-shadow) !important;
+}
+
+[data-lw="mini-player"] .mini-progress-fill {
+  background: var(--toon-ink) !important;
+}
+
+[data-lw="mini-player-lyrics"] {
+  color: var(--toon-ink-soft) !important;
+  font-family: var(--toon-hand) !important;
+}
+
+/* When the custom pocket-TV card is mounted, hide the native mini chrome.
+   Aura and WinterWave use the same takeover technique; the native glyph
+   buttons stay in the DOM (display:none) so window actions can click them. */
+body.toon-mini-custom {
+  background: var(--toon-paper) !important;
+  overflow: hidden !important;
+}
+
+body.toon-mini-custom [data-lw="mini-player"] {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+body.toon-mini-custom [data-lw="mini-player"] > * {
+  display: none !important;
+}
+
+/* ============================================================================
+   7. SHARED TOON COMPONENTS (buttons, frames, scrubs, switches)
+   ========================================================================== */
+
+.toon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 16px;
+  background: var(--toon-card-hi);
+  color: var(--toon-ink);
+  border: 2.5px solid var(--toon-ink);
+  border-radius: var(--toon-wobble-pill);
+  box-shadow: 3px 3px 0 var(--toon-shadow);
+  font-family: var(--toon-hand);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 140ms var(--toon-ease), box-shadow 140ms var(--toon-ease), background 140ms var(--toon-ease);
+}
+
+.toon-btn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  flex: none;
+}
+
+.toon-btn--ink {
+  background: var(--toon-ink);
+  color: var(--toon-card-hi);
+}
+
+@media (hover: hover) {
+  .toon-btn:hover {
+    transform: translate(-1.5px, -1.5px) rotate(-0.8deg);
+    box-shadow: 4px 4px 0 var(--toon-shadow);
+  }
+}
+
+.toon-btn:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0 var(--toon-shadow) !important;
+}
+
+.toon-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.toon-round-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  flex: none;
+  background: var(--toon-card-hi);
+  color: var(--toon-ink);
+  border: 2.5px solid var(--toon-ink);
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
+  box-shadow: 2.5px 2.5px 0 var(--toon-shadow);
+  cursor: pointer;
+  transition: transform 140ms var(--toon-ease), box-shadow 140ms var(--toon-ease), background 140ms var(--toon-ease);
+}
+
+.toon-round-btn svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+@media (hover: hover) {
+  .toon-round-btn:hover:not(:disabled) {
+    transform: translate(-1.5px, -1.5px) rotate(-3deg);
+    box-shadow: 4px 4px 0 var(--toon-shadow);
+  }
+}
+
+.toon-round-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--toon-shadow);
+}
+
+.toon-round-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.toon-round-btn[aria-pressed="true"] {
+  background: var(--toon-ink);
+  color: var(--toon-card-hi);
+}
+
+.toon-round-btn.is-liked svg {
+  fill: currentColor;
+  animation: toonPop 280ms var(--toon-ease);
+}
+
+.toon-round-btn.is-on {
+  background: var(--toon-ink);
+  color: var(--toon-card-hi);
+}
+
+.toon-home :focus-visible,
+.toon-studio :focus-visible,
+.toon-bar :focus-visible,
+.toon-mini :focus-visible,
+.toon-panel :focus-visible,
+.toon-settings-card :focus-visible {
+  outline: 3px solid var(--toon-ink);
+  outline-offset: 2px;
+}
+
+.toon-round-btn:focus-visible,
+.toon-btn--ink:focus-visible,
+.toon-tbtn:focus-visible {
+  outline-color: var(--toon-ink);
+}
+
+/* ---------- Film-strip scrubber (shared by bar, TV hero, studio, mini) ---------- */
+.toon-scrub-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  width: 100%;
+}
+
+.toon-time {
+  font-family: var(--toon-type);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: var(--toon-ink-soft);
+  min-width: 38px;
+  white-space: nowrap;
+}
+
+.toon-time--dur {
+  text-align: right;
+}
+
+.toon-scrub {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 60px;
+  height: 26px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.toon-scrub::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 9px;
+  transform: translateY(-50%);
+  background-color: var(--toon-paper-deep);
+  background-image: repeating-linear-gradient(90deg, transparent 0 5px, var(--toon-line-subtle) 5px 7px, transparent 7px 12px);
+  border: 2px solid var(--toon-ink);
+  border-radius: 6px 3px 7px 3px / 5px 6px 4px 6px;
+}
+
+.toon-scrub-fill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 9px;
+  width: 0%;
+  transform: translateY(-50%);
+  background: var(--toon-ink);
+  border: 2px solid var(--toon-ink);
+  border-radius: 6px 3px 7px 3px / 5px 6px 4px 6px;
+  pointer-events: none;
+}
+
+.toon-scrub-head {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  background: var(--toon-card-hi);
+  border: 2.5px solid var(--toon-ink);
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
+  box-shadow: 1.5px 1.5px 0 var(--toon-shadow);
+  pointer-events: none;
+  transition: width 140ms var(--toon-ease), height 140ms var(--toon-ease);
+}
+
+.toon-scrub-head::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--toon-ink);
+}
+
+@media (hover: hover) {
+  .toon-scrub:hover .toon-scrub-head,
+  .toon-scrub.is-dragging .toon-scrub-head {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.toon-scrub.is-dragging .toon-scrub-head {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- Wobble toggle (switch) ---------- */
+.toon-switch {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 26px;
+  padding: 0;
+  background: var(--toon-paper-deep);
+  border: 2.5px solid var(--toon-ink);
+  border-radius: 14px 10px 15px 11px / 11px 15px 10px 14px;
+  cursor: pointer;
+  transition: background 160ms var(--toon-ease);
+}
+
+.toon-switch::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  width: 15px;
+  height: 15px;
+  transform: translateY(-50%);
+  background: var(--toon-ink);
+  border-radius: 50% 46% 52% 48%;
+  transition: transform 180ms var(--toon-ease), background 160ms var(--toon-ease);
+}
+
+.toon-switch[aria-checked="true"] {
+  background: var(--toon-ink);
+}
+
+.toon-switch[aria-checked="true"]::after {
+  background: var(--toon-card-hi);
+  transform: translate(19px, -50%);
+}
+
+/* ============================================================================
+   8. CUSTOM PLAYER BAR (registerPlayerBar)
+   ========================================================================== */
+
+.toon-bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(170px, 1fr) minmax(300px, 1.55fr) auto;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+  padding: 12px 18px 8px;
+  background: var(--toon-card-hi);
+  color: var(--toon-ink);
+  border-top: 3px solid var(--toon-ink);
+  font-family: var(--toon-hand);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Film perforation strip along the top edge */
+.toon-bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  height: 5px;
+  background-image: repeating-linear-gradient(90deg, var(--toon-ink) 0 9px, transparent 9px 21px);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.toon-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.toon-bar-puck {
+  position: relative;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  background: var(--toon-card);
+  border: 2.5px solid var(--toon-ink);
+  border-radius: 50%;
+  box-shadow: 3px 3px 0 var(--toon-shadow);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 150ms var(--toon-ease), box-shadow 150ms var(--toon-ease);
+}
+
+@media (hover: hover) {
+  .toon-bar-puck:hover {
+    transform: rotate(-4deg) translateY(-1px);
+    box-shadow: 4px 4px 0 var(--toon-shadow);
+  }
+}
+
+.toon-bar-puck:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--toon-shadow);
+}
+
+.toon-bar-art {
+  position: absolute;
+  inset: 5px;
+  width: calc(100% - 10px);
+  height: calc(100% - 10px);
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--toon-ink);
+  background: var(--toon-paper-deep);
+  display: block;
+}
+
+.toon-bar-art[hidden] {
+  display: none;
+}
+
+.toon-bar-puck-ico {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--toon-ink);
+  z-index: 1;
+}
+
+.toon-bar-puck-ico svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Hand-drawn rotating daisy ring around the puck while music plays */
+.toon-reel {
+  position: absolute;
+  inset: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  z-index: 2;
+  pointer-events: none;
+  color: var(--toon-ink);
+  animation: toonSpin 7s linear infinite;
+  animation-play-state: paused;
+  opacity: 0.85;
+}
+
+.toon-bar.is-playing .toon-reel {
+  animation-play-state: running;
+}
+
+.toon-bar-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.1;
+}
+
+.toon-bar-title {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  color: var(--toon-ink);
+  font-family: var(--toon-display);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .toon-bar-title:hover {
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+}
+
+.toon-bar-artist {
+  display: block;
+  font-size: 15px;
+  color: var(--toon-ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toon-bar-center {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  min-width: 0;
+}
+
+.toon-bar-transport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.toon-tbtn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  flex: none;
+  background: transparent;
+  color: var(--toon-ink-soft);
+  border: 2px solid transparent;
+  border-radius: 9px 4px 9px 5px;
+  cursor: pointer;
+  transition: transform 140ms var(--toon-ease), color 140ms var(--toon-ease), background 140ms var(--toon-ease);
+}
+
+.toon-tbtn svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+@media (hover: hover) {
+  .toon-tbtn:hover:not(:disabled) {
+    color: var(--toon-ink);
+    background: var(--toon-wash);
+    border-color: var(--toon-line-subtle);
+    transform: rotate(-5deg) scale(1.08);
+  }
+}
+
+.toon-tbtn:active:not(:disabled) {
+  transform: scale(0.9);
+}
+
+.toon-tbtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.toon-tbtn.is-on {
+  color: var(--toon-card-hi);
+  background: var(--toon-ink);
+  border-color: var(--toon-ink);
+  transform: rotate(-3deg);
+}
+
+.toon-tbtn.is-liked {
+  color: var(--toon-ink);
+}
+
+.toon-tbtn.is-liked svg {
+  fill: currentColor;
+  animation: toonPop 280ms var(--toon-ease);
+}
+
+.toon-tbtn--play {
+  width: 42px;
+  height: 42px;
+  margin: 0 3px;
+  color: var(--toon-card-hi);
+  background: var(--toon-ink);
+  border: 2.5px solid var(--toon-ink);
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
+  box-shadow: 2.5px 2.5px 0 var(--toon-ghost);
+}
+
+.toon-tbtn--play svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (hover: hover) {
+  .toon-tbtn--play:hover:not(:disabled) {
+    color: var(--toon-card-hi);
+    background: var(--toon-ink);
+    border-color: var(--toon-ink);
+    transform: translate(-1px, -1px) rotate(-4deg) scale(1.04);
+    box-shadow: 4px 4px 0 var(--toon-shadow);
+  }
+}
+
+.toon-tbtn--play:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--toon-shadow);
+}
+
+.toon-bar-scrub-row .toon-time {
+  font-size: 11.5px;
+  min-width: 34px;
+}
+
+.toon-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.toon-bar-eq {
+  display: block;
+  width: 64px;
+  height: 30px;
+  flex: none;
+  border: 2px solid var(--toon-ink);
+  border-radius: 8px 4px 9px 4px;
+  background: var(--toon-screen);
+  box-sizing: content-box;
+  padding: 1px 2px;
+}
+
+.toon-bar-vol {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.toon-vol-input {
+  width: 62px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  accent-color: var(--toon-ink);
+  cursor: pointer;
+}
+
+.toon-vol-input::-webkit-slider-runnable-track {
+  height: 5px;
+  background: var(--toon-paper-deep);
+  border: 2px solid var(--toon-ink);
+  border-radius: 5px 2px 5px 2px;
+}
+
+.toon-vol-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6.5px;
+  background: var(--toon-card-hi);
+  border: 2.5px solid var(--toon-ink);
+  border-radius: 50% 46% 52% 48%;
+  box-shadow: 1px 1px 0 var(--toon-shadow);
+}
+
+.toon-bar-panels {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 7px;
+  border-left: 2px dashed var(--toon-line-subtle);
+}
+
+.toon-panel-btn {
+  width: 32px;
+  height: 32px;
+  color: var(--toon-ink);
+}
+
+.toon-panel-btn.is-on {
+  background: var(--toon-ink);
+  color: var(--toon-card-hi);
+}
+
+/* ============================================================================
+   9. HOME STAGE (injected into [data-lw="home-page"])
+   ========================================================================== */
+
+.toon-home {
+  display: block;
+  margin: 0 0 26px;
+  color: var(--toon-ink);
+  font-family: var(--toon-hand);
+}
+
+.toon-home-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-bottom: 16px;
+}
+
+.toon-home-titles {
+  min-width: 0;
+}
+
+.toon-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
+  padding: 3px 10px 2px;
+  background: var(--toon-card-hi);
+  border: 2px solid var(--toon-ink);
+  border-radius: 10px 4px 11px 5px / 6px 11px 5px 10px;
+  box-shadow: 2px 2px 0 var(--toon-shadow);
+  font-family: var(--toon-type);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  transform: rotate(-1.2deg);
+  transform-origin: left center;
+}
+
+.toon-blip {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  background: var(--toon-ink);
+  border-radius: 50%;
+}
+
+.is-playing .toon-blip,
+body.toon-is-playing .toon-blip {
+  animation: toonBlink 1s ease-in-out infinite;
+}
+
+.toon-home-title {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  font-family: var(--toon-display);
+  font-size: clamp(34px, 4.4vw, 56px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 1px;
+  color: var(--toon-ink);
+  text-shadow: 3px 3px 0 var(--toon-ghost);
+}
+
+.toon-home-title .toon-squiggle {
+  display: block;
+  width: min(100%, 280px);
+  height: 12px;
+  margin-top: 2px;
+  color: var(--toon-ink);
+  overflow: visible;
+}
+
+.toon-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.toon-nav-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  background: var(--toon-card-hi);
+  color: var(--toon-ink);
+  border: 2.5px solid var(--toon-ink);
+  border-radius: var(--toon-wobble-pill);
+  box-shadow: 2.5px 2.5px 0 var(--toon-shadow);
+  cursor: pointer;
+  transition: transform 140ms var(--toon-ease), box-shadow 140ms var(--toon-ease), background 140ms var(--toon-ease);
+}
+
+.toon-nav-btn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+@media (hover: hover) {
+  .toon-nav-btn:hover {
+    background: var(--toon-ink);
+    color: var(--toon-card-hi);
+    transform: translate(-1.5px, -1.5px) rotate(-3deg);
+    box-shadow: 4px 4px 0 var(--toon-shadow);
+  }
+}
+
+.toon-nav-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--toon-shadow);
+}
+
+.toon-home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* ---------- Hero card with the Toon-O-Vision set ---------- */
+.toon-hero {
+  grid-column: 1 / -1;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 30px);
+  padding: clamp(16px, 2vw, 26px);
+  padding-bottom: calc(clamp(16px, 2vw, 26px) + 14px);
+  background: var(--toon-card-hi);
+  border: 3px solid var(--toon-ink);
+  border-radius: var(--toon-wobble-frame);
+  box-shadow: 6px 6px 0 var(--toon-shadow);
+  overflow: hidden;
+}
+
+/* Paper halftone corner in the hero card, kept behind the content */
+.toon-hero::before {
+  content: "";
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 240px;
+  height: 240px;
+  background-image: radial-gradient(var(--toon-halftone) 1.6px, transparent 2px);
+  background-size: 10px 10px;
+  -webkit-mask-image: radial-gradient(circle at 100% 0, #000 0, transparent 72%);
+  mask-image: radial-gradient(circle at 100% 0, #000 0, transparent 72%);
+  pointer-events: none;
+}
+
+.toon-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.toon-tv {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: 14px auto 0;
+  padding: 13px 13px 10px;
+  background: var(--toon-card);
+  border: 3.5px solid var(--toon-ink);
+  border-radius: 20px 10px 22px 12px / 12px 22px 10px 20px;
+  box-shadow: 6px 6px 0 var(--toon-shadow);
+}
+
+.toon-tv::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 2px dashed var(--toon-line-subtle);
+  border-radius: 15px 7px 17px 9px / 9px 17px 7px 15px;
+  pointer-events: none;
+}
+
+.toon-tv-antenna {
+  position: absolute;
+  left: 16%;
+  top: -34px;
+  width: 120px;
+  height: 38px;
+  color: var(--toon-ink);
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: 30% 100%;
+  animation: toonFloat 5s ease-in-out infinite;
+}
+
+.toon-tv-screen {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  aspect-ratio: 16 / 10;
+  background: var(--toon-screen);
+  border: 3px solid var(--toon-ink);
+  border-radius: 11px 6px 13px 7px / 8px 13px 7px 11px;
+  box-shadow: inset 0 0 0 2px var(--toon-screen-dim);
+  overflow: hidden;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.toon-tv-screen:focus-visible {
+  outline: 3px solid var(--toon-ink);
+  outline-offset: 3px;
+}
+
+.toon-tv-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity 260ms var(--toon-ease);
+}
+
+.toon-tv.has-art .toon-tv-art {
+  opacity: 1;
+}
+
+.toon-tv-scan {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, transparent 52%, rgba(0, 0, 0, 0.5) 100%),
+    repeating-linear-gradient(0deg, transparent 0 2px, var(--toon-screen-scan) 2px 4px);
+  pointer-events: none;
+}
+
+.toon-tv-off {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--toon-screen-ink);
+  font-family: var(--toon-display);
+  font-size: clamp(15px, 1.6vw, 22px);
+  letter-spacing: 1.2px;
+  text-align: center;
+  transition: opacity 220ms var(--toon-ease);
+}
+
+.toon-tv.has-art .toon-tv-off {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.toon-tv-off-ico {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 3px solid var(--toon-screen-ink);
+  border-radius: 50% 46% 52% 48%;
+  animation: toonFloat 3.6s ease-in-out infinite;
+}
+
+.toon-tv-off-ico svg {
+  width: 28px;
+  height: 28px;
+}
+
+.toon-tv-osd {
+  position: absolute;
+  top: 9px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 7px;
+  background: var(--toon-screen-ink);
+  color: var(--toon-screen);
+  font-family: var(--toon-type);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-radius: 4px 2px 5px 2px;
+  pointer-events: none;
+}
+
+.toon-tv-onair {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 7px;
+  background: var(--toon-screen);
+  color: var(--toon-screen-ink);
+  border: 1.5px solid var(--toon-screen-ink);
+  font-family: var(--toon-type);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-radius: 4px 2px 5px 2px;
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 180ms var(--toon-ease);
+}
+
+.toon-tv.is-playing .toon-tv-onair {
+  opacity: 1;
+}
+
+.toon-onair-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--toon-screen-ink);
+  border-radius: 50%;
+}
+
+.toon-tv.is-playing .toon-onair-dot {
+  animation: toonBlink 1s ease-in-out infinite;
+}
+
+/* Play/pause hint over the screen when hovering the set */
+.toon-tv-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 11px;
+  background: var(--toon-screen-ink);
+  color: var(--toon-screen);
+  border-radius: 10px 5px 11px 5px;
+  font-family: var(--toon-hand);
+  font-size: 14px;
+  line-height: 1.1;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 160ms var(--toon-ease), transform 160ms var(--toon-ease);
+  pointer-events: none;
+}
+
+.toon-tv-hint svg {
+  width: 13px;
+  height: 13px;
+}
+
+@media (hover: hover) {
+  .toon-tv-screen:hover .toon-tv-hint,
+  .toon-tv-screen:focus-visible .toon-tv-hint {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-2px);
+  }
+}
+
+.toon-tv.is-changing .toon-tv-art {
+  animation: toonFlick 320ms linear 1;
+}
+
+.toon-tv.is-changing .toon-tv-screen {
+  animation: toonPop 320ms var(--toon-ease);
+}
+
+.toon-tv-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 0 4px;
+}
+
+.toon-tv-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--toon-display);
+  font-size: 11px;
+  letter-spacing: 1.3px;
+  color: var(--toon-ink);
+}
+
+.toon-tv-brand-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--toon-ink);
+  border-radius: 50% 40% 55% 45%;
+}
+
+.toon-tv-hardware {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.toon-tv-grille {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.toon-tv-grille span {
+  display: block;
+  width: 34px;
+  height: 2.5px;
+  background: var(--toon-ink);
+  border-radius: 2px;
+  opacity: 0.75;
+}
+
+.toon-knob {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  background: var(--toon-card-hi);
+  border: 2.5px solid var(--toon-ink);
+  border-radius: 50%;
+  transform-origin: center;
+  transition: transform 220ms var(--toon-ease);
+  transform: rotate(-28deg);
+}
+
+.toon-knob::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 1px;
+  width: 2px;
+  height: 6px;
+  margin-left: -1px;
+  background: var(--toon-ink);
+  border-radius: 2px;
+}
+
+.toon-tv.is-playing .toon-knob {
+  transform: rotate(32deg);
+}
+
+/* Hero info column */
+.toon-hero-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.toon-hero-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toon-stamp {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px 2px;
+  background: var(--toon-ink);
+  color: var(--toon-card-hi);
+  font-family: var(--toon-display);
+  font-size: 12px;
+  letter-spacing: 1px;
+  border-radius: 9px 4px 10px 4px;
+  box-shadow: 2px 2px 0 var(--toon-ghost);
+  transform: rotate(-1.6deg);
+}
+
+.toon-ep {
+  font-family: var(--toon-type);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--toon-ink-faint);
+  text-transform: uppercase;
+}
+
+.toon-hero-title {
+  margin: 0;
+  font-family: var(--toon-display);
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0.6px;
+  color: var(--toon-ink);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.toon-hero-artist {
+  margin: 0;
+  font-family: var(--toon-hand);
+  font-size: 19px;
+  line-height: 1.2;
+  color: var(--toon-ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toon-hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 0;
+}
+
+.toon-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 9px;
+  background: var(--toon-card);
+  border: 2px solid var(--toon-line-soft);
+  border-radius: 11px 5px 12px 6px;
+  font-family: var(--toon-type);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--toon-ink-soft);
+  white-space: nowrap;
+}
+
+.toon-chip:empty {
+  display: none;
+}
+
+.toon-hero .toon-scrub-row {
+  margin-top: 2px;
+}
+
+.toon-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 2px;
+}
+
+.toon-play-big {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 118px;
+  height: 46px;
+  padding: 0 20px;
+  background: var(--toon-ink);
+  color: var(--toon-card-hi);
+  border: 2.5px solid var(--toon-ink);
+  border-radius: 18px 8px 20px 9px / 10px 20px 9px 18px;
+  box-shadow: 4px 4px 0 var(--toon-shadow);
+  font-family: var(--toon-display);
+  font-size: 17px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform 140ms var(--toon-ease), box-shadow 140ms var(--toon-ease);
+}
+
+.toon-play-big svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+@media (hover: hover) {
+  .toon-play-big:hover {
+    transform: translate(-2px, -2px) rotate(-1deg);
+    box-shadow: 6px 6px 0 var(--toon-shadow);
+  }
+}
+
+.toon-play-big:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--toon-shadow);
+}
+
+.toon-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding: 4px 2px;
+  background: none;
+  border: 0;
+  color: var(--toon-ink-soft);
+  font-family: var(--toon-hand);
+  font-size: 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 140ms var(--toon-ease), transform 140ms var(--toon-ease);
+}
+
+.toon-link-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (hover: hover) {
+  .toon-link-btn:hover {
+    color: var(--toon-ink);
+    transform: translateX(3px);
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-underline-offset: 4px;
+  }
+}
+
+/* ---------- Shared panel frame for queue / equalizer / settings cards ---------- */
+.toon-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 16px 16px;
+  background: var(--toon-card-hi);
+  border: 3px solid var(--toon-ink);
+  border-radius: 16px 8px 18px 10px / 10px 18px 8px 16px;
+  box-shadow: 5px 5px 0 var(--toon-shadow);
+  color: var(--toon-ink);
+  font-family: var(--toon-hand);
+}
+
+.toon-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.toon-panel-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--toon-display);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.8px;
+  color: var(--toon-ink);
+}
+
+.toon-panel-title svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+.toon-panel-tools {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.toon-ticket {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  background: var(--toon-card);
+  border: 2px dashed var(--toon-ink-soft);
+  border-radius: 8px 3px 9px 4px;
+  font-family: var(--toon-type);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--toon-ink-soft);
+  white-space: nowrap;
+  transform: rotate(1.4deg);
+}
+
+/* ---------- Queue section ---------- */
+.toon-queue-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 330px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.toon-queue-item {
+  margin: 0;
+  padding: 0;
+}
+
+.toon-qrow {
+  display: grid;
+  grid-template-columns: 24px 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 5px 8px 5px 6px;
+  background: transparent;
+  color: var(--toon-ink);
+  border: 2px solid transparent;
+  border-radius: 10px 5px 11px 6px;
+  font-family: var(--toon-hand);
+  text-align: left;
+  cursor: pointer;
+  transition: background 150ms var(--toon-ease), border-color 150ms var(--toon-ease), transform 150ms var(--toon-ease);
+}
+
+@media (hover: hover) {
+  .toon-qrow:hover {
+    background: var(--toon-wash);
+    border-color: var(--toon-ink);
+    transform: translateX(3px) rotate(-0.35deg);
+  }
+}
+
+.toon-qrow:active {
+  transform: translateX(1px) scale(0.995);
+}
+
+.toon-qrow.is-current {
+  background: var(--toon-ink);
+  color: var(--toon-card-hi);
+  border-color: var(--toon-ink);
+  box-shadow: 2px 2px 0 var(--toon-ghost);
+  transform: rotate(-0.4deg);
+}
+
+@media (hover: hover) {
+  .toon-qrow.is-current:hover {
+    background: var(--toon-ink);
+    color: var(--toon-card-hi);
+    transform: translateX(2px) rotate(-0.4deg);
+  }
+}
+
+.toon-qnum {
+  display: inline-grid;
+  place-items: center;
+  min-height: 22px;
+  font-family: var(--toon-type);
+  font-size: 11.5px;
+  font-weight: 700;
+  justify-self: center;
+  opacity: 0.75;
+}
+
+.toon-qrow.is-current .toon-qnum {
+  opacity: 1;
+}
+
+.toon-qnum svg {
+  width: 11px;
+  height: 11px;
+  display: block;
+}
+
+.toon-qmeta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.12;
+}
+
+.toon-qtitle {
+  font-size: 16.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toon-qartist {
+  font-size: 13.5px;
+  opacity: 0.72;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toon-qdur {
+  font-family: var(--toon-type);
+  font-size: 11.5px;
+  font-weight: 700;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+.toon-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 18px 14px;
+  border: 2px dashed var(--toon-line-soft);
+  border-radius: 12px 6px 13px 7px;
+  color: var(--toon-ink-soft);
+  font-size: 16px;
+  text-align: center;
+}
+
+.toon-empty svg {
+  width: 26px;
+  height: 26px;
+  opacity: 0.6;
+}
+
+.toon-empty small {
+  font-family: var(--toon-type);
+  font-size: 10.5px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.toon-panel-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 2px dashed var(--toon-line-subtle);
+  font-family: var(--toon-type);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--toon-ink-faint);
+}
+
+/* ---------- Equalizer section ("The Static Box") ---------- */
+.toon-seg {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  background: var(--toon-card);
+  border: 2px solid var(--toon-ink);
+  border-radius: 11px 5px 12px 6px;
+}
+
+.toon-seg-btn {
+  padding: 3px 10px 2px;
+  background: transparent;
+  color: var(--toon-ink-soft);
+  border: 0;
+  border-radius: 8px 4px 9px 4px;
+  font-family: var(--toon-type);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: background 150ms var(--toon-ease), color 150ms var(--toon-ease), transform 150ms var(--toon-ease);
+}
+
+@media (hover: hover) {
+  .toon-seg-btn:hover {
+    color: var(--toon-ink);
+    background: var(--toon-wash-strong);
+  }
+}
+
+.toon-seg-btn.is-active {
+  background: var(--toon-ink);
+  color: var(--toon-card-hi);
+  transform: rotate(-1.5deg);
+}
+
+.toon-meters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-bottom: 9px;
+}
+
+.toon-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 8px;
+  background: var(--toon-card);
+  border: 2px solid var(--toon-line-soft);
+  border-radius: 9px 4px 10px 5px;
+  font-family: var(--toon-type);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--toon-ink-soft);
+  white-space: nowrap;
+}
+
+.toon-meter b {
+  display: inline-block;
+  min-width: 30px;
+  color: var(--toon-ink);
+  font-weight: 700;
+  text-align: right;
+}
+
+.toon-eq-wrap {
+  position: relative;
+  padding: 5px;
+  background: var(--toon-screen);
+  border: 2.5px solid var(--toon-ink);
+  border-radius: 11px 6px 13px 7px / 8px 13px 7px 11px;
+  overflow: hidden;
+}
+
+.toon-eq-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 7px 3px 8px 4px;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0, 0, 0, 0.14) 3px 4px);
+  pointer-events: none;
+}
+
+.toon-eq-canvas {
+  display: block;
+  width: 100%;
+  height: 138px;
+  border-radius: 7px 3px 8px 4px;
+}
+
+.toon-eq-card .toon-eq-canvas {
+  height: 132px;
+}
+
+.toon-eq-card .toon-eq-canvas.toon-studio-meter-canvas {
+  height: 176px;
+}
+
+.toon-studio-tvcard .toon-scrub-row {
+  margin-top: 12px;
+}
+
+.toon-studio-transport {
+  margin-top: 10px;
+}
+
+.toon-eq-idle-note {
+  margin-top: 8px;
+  font-family: var(--toon-type);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--toon-ink-faint);
+}
+
+/* ---------- Home entrance stagger ---------- */
+.toon-home .toon-anim {
+  animation: toonRise 420ms var(--toon-ease) both;
+}
+
+.toon-home-top.toon-anim {
+  animation-delay: 0ms;
+}
+
+.toon-home-grid > .toon-anim:nth-child(1) {
+  animation-delay: 70ms;
+}
+
+.toon-home-grid > .toon-anim:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.toon-home-grid > .toon-anim:nth-child(3) {
+  animation-delay: 210ms;
+}
+
+/* ============================================================================
+   10. TOON STAGE PAGE (/app/saturday-toon)
+   ========================================================================== */
+
+.toon-studio {
+  display: block;
+  width: 100%;
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: clamp(18px, 2.4vw, 32px) clamp(18px, 2.8vw, 42px) 40px;
+  color: var(--toon-ink);
+  font-family: var(--toon-hand);
+  box-sizing: border-box;
+}
+
+.toon-studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.toon-studio-grid .toon-tv {
+  max-width: none;
+  margin: 22px 0 0;
+}
+
+.toon-studio-grid .toon-tv-screen {
+  aspect-ratio: 16 / 9;
+}
+
+.toon-studio-grid .toon-tv-off {
+  font-size: clamp(18px, 2vw, 28px);
+}
+
+.toon-studio-side {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.toon-studio-now {
+  gap: 9px;
+}
+
+.toon-studio-now .toon-hero-title {
+  font-size: clamp(24px, 2.4vw, 34px);
+  -webkit-line-clamp: 3;
+}
+
+.toon-studio-meter-canvas {
+  height: 170px;
+}
+
+.toon-studio-queue {
+  margin-top: 18px;
+}
+
+.toon-queue-list--wide {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 6px 12px;
+  max-height: 300px;
+}
+
+.toon-queue-list--wide .toon-qrow {
+  grid-template-columns: 24px 42px minmax(0, 1fr);
+}
+
+.toon-queue-list--wide .toon-qdur {
+  display: none;
+}
+
+.toon-switch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.toon-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 6px;
+  border-bottom: 2px dashed var(--toon-line-subtle);
+}
+
+.toon-switch-row:last-child {
+  border-bottom: 0;
+}
+
+.toon-switch-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.toon-switch-label {
+  font-size: 17px;
+  color: var(--toon-ink);
+}
+
+.toon-switch-desc {
+  font-family: var(--toon-type);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--toon-ink-faint);
+}
+
+.toon-studio-foot {
+  margin: 16px 0 0;
+  font-family: var(--toon-type);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--toon-ink-faint);
+  line-height: 1.7;
+}
+
+/* ============================================================================
+   11. SETTINGS CARD (injected into [data-lw="settings-page"])
+   ========================================================================== */
+
+.toon-settings-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 14px 22px;
+  align-items: center;
+  margin: 0 0 20px;
+  padding: 16px 18px;
+  background: var(--toon-card-hi);
+  border: 3px solid var(--toon-ink);
+  border-radius: var(--toon-wobble-frame);
+  box-shadow: 5px 5px 0 var(--toon-shadow);
+  color: var(--toon-ink);
+  font-family: var(--toon-hand);
+}
+
+.toon-settings-intro {
+  min-width: 0;
+}
+
+.toon-settings-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-family: var(--toon-display);
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: 0.7px;
+  color: var(--toon-ink);
+}
+
+.toon-settings-title svg {
+  width: 21px;
+  height: 21px;
+}
+
+.toon-settings-note {
+  margin: 0 0 10px;
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--toon-ink-soft);
+}
+
+.toon-settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toon-settings-card .toon-switch-list {
+  padding-left: 16px;
+  border-left: 2px dashed var(--toon-line-subtle);
+}
+
+/* ============================================================================
+   12. POCKET-TV MINI PLAYER (custom card, mounted over the mini window)
+   ========================================================================== */
+
+.toon-mini {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 12px;
+  padding: 10px 12px 8px;
+  background-color: var(--toon-card-hi);
+  background-image: var(--toon-wall, none);
+  background-size: 340px 340px;
+  color: var(--toon-ink);
+  font-family: var(--toon-hand);
+  border: 3px solid var(--toon-ink);
+  border-radius: 14px 6px 16px 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Film perforation strip along the top edge of the mini window */
+.toon-mini::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 4px;
+  background-image: repeating-linear-gradient(90deg, var(--toon-ink) 0 8px, transparent 8px 18px);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.toon-mini-art {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: center;
+  width: clamp(58px, 22vh, 86px);
+  aspect-ratio: 1;
+  padding: 4px;
+  background: var(--toon-card);
+  border: 3px solid var(--toon-ink);
+  border-radius: 12px 6px 14px 8px / 8px 14px 6px 12px;
+  box-shadow: 3px 3px 0 var(--toon-shadow);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 150ms var(--toon-ease), box-shadow 150ms var(--toon-ease);
+}
+
+@media (hover: hover) {
+  .toon-mini-art:hover {
+    transform: rotate(-3deg) translateY(-1px);
+    box-shadow: 4px 4px 0 var(--toon-shadow);
+  }
+}
+
+.toon-mini-art:active {
+  transform: translate(1px, 1px) scale(0.97);
+}
+
+.toon-mini-art-screen {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--toon-screen);
+  border: 2px solid var(--toon-ink);
+  border-radius: 7px 3px 8px 4px;
+  overflow: hidden;
+}
+
+.toon-mini-art-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.toon-mini-art-img[hidden] {
+  display: none;
+}
+
+.toon-mini-art-ico {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--toon-screen-ink);
+}
+
+.toon-mini-art-ico svg {
+  width: 26px;
+  height: 26px;
+}
+
+.toon-mini-art-scan {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 2px, var(--toon-screen-scan) 2px 4px);
+  pointer-events: none;
+}
+
+.toon-mini-main {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toon-mini-head {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.1;
+}
+
+.toon-mini-title {
+  font-family: var(--toon-display);
+  font-size: clamp(13px, 4.2vh, 16px);
+  letter-spacing: 0.4px;
+  color: var(--toon-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toon-mini-artist {
+  font-family: var(--toon-hand);
+  font-size: clamp(12.5px, 3.8vh, 15px);
+  color: var(--toon-ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toon-mini .toon-scrub {
+  height: 20px;
+}
+
+.toon-mini .toon-scrub::before,
+.toon-mini .toon-scrub-fill {
+  height: 7px;
+}
+
+.toon-mini .toon-scrub-head {
+  width: 14px;
+  height: 14px;
+  box-shadow: none;
+}
+
+.toon-mini .toon-scrub-head::after {
+  inset: 3px;
+}
+
+.toon-mini .toon-time {
+  font-size: 10px;
+  min-width: 30px;
+}
+
+.toon-mini-ctl {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.toon-mini-transport {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.toon-mini-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  flex: none;
+  background: transparent;
+  color: var(--toon-ink);
+  border: 2px solid transparent;
+  border-radius: 8px 4px 8px 4px;
+  cursor: pointer;
+  transition: transform 140ms var(--toon-ease), background 140ms var(--toon-ease), color 140ms var(--toon-ease);
+}
+
+.toon-mini-btn svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+@media (hover: hover) {
+  .toon-mini-btn:hover {
+    background: var(--toon-wash-strong);
+    transform: rotate(-5deg) scale(1.08);
+  }
+}
+
+.toon-mini-btn:active {
+  transform: scale(0.9);
+}
+
+.toon-mini-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.toon-mini-play {
+  width: 34px;
+  height: 34px;
+  background: var(--toon-ink);
+  color: var(--toon-card-hi);
+  border: 2.5px solid var(--toon-ink);
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
+  box-shadow: 2px 2px 0 var(--toon-ghost);
+}
+
+@media (hover: hover) {
+  .toon-mini-play:hover {
+    background: var(--toon-ink);
+    color: var(--toon-card-hi);
+    transform: translate(-1px, -1px) rotate(-4deg);
+  }
+}
+
+.toon-mini-play svg {
+  width: 16px;
+  height: 16px;
+}
+
+.toon-mini-like[aria-pressed="true"] svg {
+  fill: currentColor;
+  animation: toonPop 280ms var(--toon-ease);
+}
+
+.toon-mini-winrow {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.toon-mini-winbtn {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  background: transparent;
+  color: var(--toon-ink-faint);
+  border: 0;
+  border-radius: 6px 3px 6px 3px;
+  cursor: pointer;
+  transition: background 140ms var(--toon-ease), color 140ms var(--toon-ease);
+}
+
+.toon-mini-winbtn svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+
+@media (hover: hover) {
+  .toon-mini-winbtn:hover {
+    background: var(--toon-ink);
+    color: var(--toon-card-hi);
+  }
+}
+
+.toon-mini-lyric {
+  grid-column: 2 / 4;
+  grid-row: 2;
+  min-width: 0;
+  padding-top: 3px;
+  border-top: 2px dashed var(--toon-line-subtle);
+  font-family: var(--toon-hand);
+  font-size: 13.5px;
+  line-height: 1.15;
+  color: var(--toon-ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toon-mini-lyric[hidden] {
+  display: none;
+}
+
+@media (max-height: 112px) {
+  .toon-mini-lyric {
+    display: none;
+  }
+
+  .toon-mini {
+    padding-top: 8px;
+    padding-bottom: 6px;
+  }
+
+  .toon-mini-winrow {
+    display: none;
+  }
+}
+
+/* ============================================================================
+   13. KEYFRAMES
+   ========================================================================== */
+
+@keyframes toonSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes toonBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes toonGrain {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-2.5%, 1.8%);
+  }
+  40% {
+    transform: translate(1.6%, -2.4%);
+  }
+  60% {
+    transform: translate(-1.8%, -1.6%);
+  }
+  80% {
+    transform: translate(2.4%, 1%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes toonFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2.5deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(2.5deg);
+  }
+}
+
+@keyframes toonPop {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  45% {
+    transform: scale(1.3) rotate(-8deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes toonFlick {
+  0% {
+    opacity: 1;
+    transform: translateY(0) skewX(0deg);
+  }
+  20% {
+    opacity: 0.2;
+    transform: translateY(-2px) skewX(-2deg);
+  }
+  40% {
+    opacity: 0.85;
+    transform: translateY(1px) skewX(0deg);
+  }
+  60% {
+    opacity: 0.3;
+    transform: translateY(1px) skewX(2deg);
+  }
+  80% {
+    opacity: 0.9;
+    transform: translateY(-1px) skewX(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toonRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) rotate(-0.6deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* ============================================================================
+   14. RESPONSIVE
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-toon-wiggle="on"] .toon-tv-antenna,
+  :root[data-toon-wiggle="on"] .toon-tv-off-ico {
+    animation: toonFloat 5s ease-in-out infinite;
+  }
+}
+
+@media (max-width: 1180px) {
+  .toon-bar {
+    grid-template-columns: minmax(140px, 0.9fr) minmax(260px, 1.6fr) auto;
+    gap: 10px;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .toon-bar-eq {
+    display: none;
+  }
+}
+
+@media (max-width: 1040px) {
+  .toon-home-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .toon-studio-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .toon-studio-grid .toon-tv {
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 940px) {
+  .toon-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .toon-tv {
+    max-width: 460px;
+  }
+
+  .toon-settings-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .toon-settings-card .toon-switch-list {
+    padding-left: 0;
+    padding-top: 10px;
+    border-left: 0;
+    border-top: 2px dashed var(--toon-line-subtle);
+  }
+}
+
+@media (max-width: 860px) {
+  .toon-bar-vol {
+    display: none;
+  }
+
+  .toon-bar {
+    grid-template-columns: minmax(120px, 0.8fr) minmax(230px, 1.7fr) auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .toon-link-btn {
+    margin-left: 0;
+  }
+
+  .toon-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+    padding: 10px 12px 8px;
+  }
+
+  .toon-bar-left {
+    display: none;
+  }
+
+  .toon-bar-right .toon-panel-btn:not(.toon-panel-mini) {
+    display: none;
+  }
+
+  .toon-bar-panels {
+    padding-left: 4px;
+    border-left: 0;
+  }
+
+  .toon-mini {
+    gap: 2px 9px;
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+}
+
+@media (max-width: 560px) {
+  .toon-home-title {
+    font-size: clamp(30px, 9vw, 40px);
+  }
+
+  .toon-hero-actions {
+    gap: 7px;
+  }
+
+  .toon-play-big {
+    min-width: 104px;
+    height: 42px;
+    padding: 0 16px;
+    font-size: 15px;
+  }
+
+  .toon-round-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .toon-bar .toon-time--dur {
+    display: none;
+  }
+
+  .toon-queue-list {
+    max-height: 230px;
+  }
+
+  .toon-panel {
+    padding: 12px 12px 14px;
+  }
+
+  .toon-panel-btn {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 400px) {
+  .toon-mini-winrow {
+    display: none;
+  }
+
+  .toon-mini-art {
+    width: clamp(48px, 30vw, 64px);
+  }
+}
+
+/* ============================================================================
+   15. MOTION + PERFORMANCE GUARDS
+   ========================================================================== */
+
+/* User switches (data-toon-wiggle / grain / inkart) */
+:root[data-toon-wiggle="off"] .toon-tv-antenna,
+:root[data-toon-wiggle="off"] .toon-tv-off-ico,
+:root[data-toon-wiggle="off"] .toon-knob {
+  animation: none !important;
+  transform: none;
+  transition: none !important;
+}
+
+/* Performance Mode: drop grain, spin, float, heavy shadows and transitions */
+:root[data-performance="true"] body::after {
+  display: none !important;
+}
+
+:root[data-performance="true"] .toon-home *,
+:root[data-performance="true"] .toon-studio *,
+:root[data-performance="true"] .toon-bar *,
+:root[data-performance="true"] .toon-mini *,
+:root[data-performance="true"] .toon-panel *,
+:root[data-performance="true"] .toon-settings-card *,
+:root[data-performance="true"] [data-lw="now-playing"] .toon-np-onair i {
+  animation: none !important;
+  transition: none !important;
+}
+
+:root[data-performance="true"] .toon-reel {
+  display: none;
+}
+
+:root[data-performance="true"] :is(.toon-hero, .toon-panel, .toon-tv, .toon-settings-card) {
+  box-shadow: 2px 2px 0 var(--toon-shadow) !important;
+}
+
+/* OS reduced motion: no animation or transition anywhere in the theme */
+@media (prefers-reduced-motion: reduce) {
+  body::after,
+  .toon-home *,
+  .toon-studio *,
+  .toon-bar *,
+  .toon-mini *,
+  .toon-panel *,
+  .toon-settings-card *,
+  [data-lw="now-playing"] *,
+  [data-lw="lyrics-line"] {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .toon-reel {
+    display: none !important;
+  }
+
+  .toon-tv-antenna,
+  .toon-tv-off-ico {
+    transform: none !important;
+  }
+}
+
+/* ============================================================================
+   16. 1.1.0 — BROADCAST TICKER, FILM-STRIP HERO, TV LEADER, TEST CARD,
+       COLOUR QUEUE THUMBS, LIKE BURST
+   ========================================================================== */
+
+/* ---------- Broadcast ticker ribbon (Home + Toon Stage) ---------- */
+.toon-ticker {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 16px;
+  padding: 5px 0 4px;
+  background: var(--toon-ink);
+  color: var(--toon-card-hi);
+  border: 2.5px solid var(--toon-ink);
+  border-radius: 10px 5px 11px 6px;
+  box-shadow: 3px 3px 0 var(--toon-shadow);
+  transform: rotate(-0.35deg);
+  transform-origin: left center;
+}
+
+.toon-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: toonTicker 42s linear infinite;
+  will-change: transform;
+}
+
+.toon-ticker:hover .toon-ticker-track {
+  animation-play-state: paused;
+}
+
+.toon-ticker-group {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.toon-tick {
+  display: inline-block;
+  padding: 0 14px;
+  font-family: var(--toon-display);
+  font-size: 13px;
+  line-height: 1.25;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
+}
+
+.toon-tick-star {
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.toon-studio .toon-ticker {
+  margin-bottom: 18px;
+}
+
+/* ---------- Film-strip bottom edge on the hero card ---------- */
+.toon-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 9px;
+  background-color: var(--toon-paper-deep);
+  background-image: repeating-linear-gradient(90deg, var(--toon-ink) 0 10px, transparent 10px 24px);
+  border-top: 2px solid var(--toon-ink);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* ---------- Comic starburst badge on the TV set ---------- */
+.toon-tv-badge {
+  position: absolute;
+  top: -17px;
+  right: -13px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  padding-bottom: 3px;
+  background: var(--toon-ink);
+  color: var(--toon-card-hi);
+  font-family: var(--toon-display);
+  font-size: 17px;
+  line-height: 1;
+  letter-spacing: 0.4px;
+  text-align: center;
+  clip-path: polygon(50% 0%, 61% 18%, 80% 6%, 79% 28%, 98% 30%, 85% 47%, 100% 60%, 82% 66%, 86% 88%, 68% 78%, 55% 100%, 47% 80%, 28% 95%, 30% 72%, 8% 78%, 18% 56%, 0% 44%, 17% 34%, 8% 12%, 30% 20%, 40% 2%);
+  transform: rotate(9deg);
+  pointer-events: none;
+  transition: transform 220ms var(--toon-ease);
+}
+
+.toon-tv-badge small {
+  margin-top: 3px;
+  font-family: var(--toon-type);
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.toon-tv.is-playing .toon-tv-badge {
+  transform: rotate(3deg) scale(1.04);
+}
+
+/* ---------- Idle TV: hand-drawn test card behind PLEASE STAND BY ---------- */
+.toon-tv-off {
+  gap: 5px;
+  padding: 10px;
+}
+
+.toon-test-card {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.26;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 47%, transparent 0 22%, var(--toon-screen-ink) 22.4% 23.6%, transparent 24% 29%, var(--toon-screen-ink) 29.4% 30.6%, transparent 31%),
+    linear-gradient(90deg, transparent 49.4%, var(--toon-screen-ink) 49.4% 50.6%, transparent 50.6%),
+    linear-gradient(0deg, transparent 49.4%, var(--toon-screen-ink) 49.4% 50.6%, transparent 50.6%),
+    repeating-linear-gradient(90deg, transparent 0 33px, var(--toon-screen-ink) 33px 34px),
+    repeating-linear-gradient(0deg, transparent 0 33px, var(--toon-screen-ink) 33px 34px),
+    linear-gradient(180deg, transparent 0 74%, var(--toon-screen-ink) 74% 79%, transparent 79% 82%, var(--toon-screen-ink) 82% 89%, transparent 89% 92%, var(--toon-screen-ink) 92% 100%);
+}
+
+.toon-tv-off-ico,
+.toon-tv-off-label,
+.toon-tv-off-sub {
+  position: relative;
+  z-index: 1;
+}
+
+.toon-tv-off-label {
+  display: block;
+  line-height: 1;
+}
+
+.toon-tv-off-sub {
+  display: block;
+  font-family: var(--toon-type);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  opacity: 0.78;
+}
+
+/* ---------- Film-leader countdown overlay (3-2-1 on track change) ---------- */
+.toon-leader {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  color: var(--toon-screen-ink);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 27px, var(--toon-screen-dim) 27px 28px),
+    linear-gradient(90deg, transparent 49.5%, var(--toon-screen-dim) 49.6% 50.4%, transparent 50.5%),
+    radial-gradient(circle at 50% 50%, transparent 0 33%, var(--toon-screen-dim) 33.3% 34.2%, transparent 34.6%),
+    var(--toon-screen);
+}
+
+.toon-leader.is-on {
+  animation: toonLeader 900ms linear both;
+}
+
+.toon-leader-ring {
+  position: absolute;
+  width: 54%;
+  aspect-ratio: 1;
+  border: 3px solid var(--toon-screen-ink);
+  border-radius: 50%;
+  opacity: 0.55;
+}
+
+.toon-leader-num {
+  position: relative;
+  font-family: var(--toon-display);
+  font-size: clamp(64px, 10vw, 128px);
+  line-height: 1;
+  letter-spacing: 2px;
+  text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Coloured queue thumbnails ---------- */
+.toon-qthumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  overflow: hidden;
+  background: var(--toon-paper-deep);
+  border: 2px solid var(--toon-ink);
+  border-radius: 8px 3px 9px 4px;
+  box-shadow: 2px 2px 0 var(--toon-shadow);
+}
+
+.toon-qthumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: none;
+}
+
+.toon-qthumb svg {
+  width: 18px;
+  height: 18px;
+  opacity: 0.6;
+}
+
+.toon-qrow.is-current .toon-qthumb {
+  border-color: var(--toon-card-hi);
+  box-shadow: 2px 2px 0 var(--toon-ghost);
+}
+
+/* ---------- Like burst: a comic "WOW!" pops out of the heart ---------- */
+.toon-round-btn.is-burst::after,
+.toon-tbtn.is-burst::after {
+  content: "WOW!";
+  position: absolute;
+  z-index: 6;
+  padding: 2px 7px 1px;
+  background: var(--toon-card-hi);
+  color: var(--toon-ink);
+  border: 2.5px solid var(--toon-ink);
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
+  font-family: var(--toon-display);
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 var(--toon-shadow);
+  pointer-events: none;
+  animation: toonPow 560ms var(--toon-ease) both;
+}
+
+.toon-round-btn.is-burst::after {
+  top: -18px;
+  right: -16px;
+}
+
+.toon-tbtn.is-burst::after {
+  top: 25px;
+  right: -11px;
+  padding: 1px 5px 0;
+  font-size: 10px;
+}
+
+.toon-qrow.is-current:hover .toon-qthumb {
+  border-color: var(--toon-card-hi);
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes toonTicker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes toonLeader {
+  0% {
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes toonPow {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-14deg);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.15) rotate(-8deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9) translateY(-8px) rotate(-8deg);
+  }
+}
+
+/* ---------- Small-screen tune-ups ---------- */
+@media (max-width: 560px) {
+  .toon-tick {
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .toon-tv-badge {
+    width: 62px;
+    height: 62px;
+    top: -12px;
+    right: -8px;
+    font-size: 14px;
+  }
+
+  .toon-tv-badge small {
+    font-size: 6px;
+  }
+}
+
+/* ============================================================================
+   17. 2.0 — COMIC COVER UPGRADE
+       Bowlby One SC / Bangers / Kalam / Space Mono, comic masthead, sunburst
+       behind the TV, caption boxes, cel mounts, comic Now Playing, film deck bar
+   ========================================================================== */
+
+/* ---------- Masthead: weekly comic cover line ---------- */
+.toon-home-top {
+  align-items: flex-end;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 3px solid var(--toon-ink);
+  box-shadow: 0 5px 0 var(--toon-wash-strong);
+}
+
+.toon-cover-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 4px;
+}
+
+.toon-cover-date {
+  font-family: var(--toon-type);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--toon-ink-faint);
+}
+
+.toon-home-title {
+  font-size: clamp(30px, 3.9vw, 50px);
+  line-height: 1.02;
+  letter-spacing: 0.4px;
+  text-shadow: 3px 3px 0 var(--toon-ghost);
+}
+
+.toon-title-star {
+  display: inline-block;
+  margin-left: 8px;
+  font-family: sans-serif;
+  font-size: 0.42em;
+  vertical-align: 0.55em;
+  transform: rotate(14deg);
+  text-shadow: none;
+}
+
+.toon-cover-price {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin-left: 12px;
+  padding-bottom: 2px;
+  vertical-align: 0.12em;
+  background: var(--toon-ink);
+  color: var(--toon-card-hi);
+  font-family: var(--toon-shout);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  text-shadow: none;
+  clip-path: polygon(50% 0%, 61% 18%, 80% 6%, 79% 28%, 98% 30%, 85% 47%, 100% 60%, 82% 66%, 86% 88%, 68% 78%, 55% 100%, 47% 80%, 28% 95%, 30% 72%, 8% 78%, 18% 56%, 0% 44%, 17% 34%, 8% 12%, 30% 20%, 40% 2%);
+  transform: rotate(9deg);
+}
+
+.toon-cover-price--live {
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.toon-cover-dek {
+  margin: 7px 0 0 2px;
+  font-family: var(--toon-shout);
+  font-size: 20px;
+  line-height: 1.1;
+  letter-spacing: 1.4px;
+  color: var(--toon-ink-soft);
+}
+
+.toon-kicker {
+  font-size: 10.5px;
+  letter-spacing: 1.5px;
+  padding: 4px 11px 3px;
+}
+
+/* ---------- Sunburst behind the TV set ---------- */
+.toon-tv-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.toon-tv-burst {
+  position: absolute;
+  z-index: 0;
+  width: min(122%, 580px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, var(--toon-halftone) 0deg 6.5deg, transparent 6.5deg 13deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0 56%, transparent 71%);
+  mask-image: radial-gradient(circle, #000 0 56%, transparent 71%);
+  animation: toonBurst 80s linear infinite;
+}
+
+.toon-tv-wrap .toon-tv {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Hero: comic feature panel ---------- */
+.toon-hero {
+  border-width: 3.5px;
+  box-shadow: 7px 7px 0 var(--toon-shadow);
+}
+
+.toon-hero::before {
+  width: 300px;
+  height: 300px;
+  background-image: radial-gradient(var(--toon-halftone) 1.8px, transparent 2.2px);
+  background-size: 11px 11px;
+}
+
+.toon-hero-title {
+  font-size: clamp(23px, 2.6vw, 36px);
+  line-height: 1.06;
+  letter-spacing: 0.3px;
+  text-shadow: 2px 2px 0 var(--toon-ghost);
+}
+
+.toon-hero-artist {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 3px 13px 4px;
+  background: var(--toon-card);
+  border: 2.5px solid var(--toon-ink);
+  border-radius: 12px 5px 13px 6px / 7px 13px 6px 12px;
+  box-shadow: 3px 3px 0 var(--toon-shadow);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--toon-ink);
+  transform: rotate(-0.5deg);
+}
+
+.toon-stamp {
+  font-family: var(--toon-shout);
+  font-size: 17px;
+  line-height: 1.1;
+  letter-spacing: 1.6px;
+  padding: 3px 12px 2px;
+  box-shadow: 3px 3px 0 var(--toon-ghost);
+}
+
+.toon-ep {
+  font-size: 11.5px;
+  letter-spacing: 1.2px;
+}
+
+.toon-chip {
+  background: var(--toon-card-hi);
+  border: 2px solid var(--toon-ink-soft);
+  font-size: 10.5px;
+}
+
+.toon-play-big {
+  min-width: 132px;
+  height: 48px;
+  padding: 0 22px;
+  border-width: 3px;
+  box-shadow: 5px 5px 0 var(--toon-shadow);
+  font-family: var(--toon-shout);
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: 1.6px;
+}
+
+.toon-play-big svg {
+  width: 20px;
+  height: 20px;
+}
+
+.toon-round-btn {
+  width: 44px;
+  height: 44px;
+  border-width: 3px;
+  box-shadow: 3px 3px 0 var(--toon-shadow);
+}
+
+.toon-round-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.toon-link-btn {
+  font-family: var(--toon-shout);
+  font-size: 19px;
+  letter-spacing: 1.2px;
+  color: var(--toon-ink);
+}
+
+.toon-link-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ---------- Panels: TV listing cards ---------- */
+.toon-panel {
+  border-width: 3.5px;
+  box-shadow: 6px 6px 0 var(--toon-shadow);
+}
+
+.toon-panel-head {
+  padding-bottom: 8px;
+  margin-bottom: 11px;
+  border-bottom: 2px dashed var(--toon-line-subtle);
+}
+
+.toon-panel-title {
+  font-family: var(--toon-shout);
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: 1.6px;
+}
+
+.toon-panel-title svg {
+  width: 21px;
+  height: 21px;
+}
+
+.toon-ticket {
+  font-size: 10.5px;
+  padding: 2px 9px;
+}
+
+/* ---------- Queue rows: colour thumbnails, bold titles ---------- */
+.toon-qrow {
+  padding: 6px 8px 6px 6px;
+  border-radius: 11px 5px 12px 6px;
+}
+
+.toon-qtitle {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.toon-qartist {
+  font-size: 13.5px;
+  opacity: 0.78;
+}
+
+.toon-qthumb {
+  border-width: 2.5px;
+  box-shadow: 2.5px 2.5px 0 var(--toon-shadow);
+}
+
+.toon-qrow.is-current .toon-qtitle {
+  font-weight: 700;
+}
+
+/* ---------- TV set details: badge, test card, leader, brand ---------- */
+.toon-tv {
+  border-width: 4px;
+  box-shadow: 7px 7px 0 var(--toon-shadow);
+}
+
+.toon-tv-badge {
+  top: -23px;
+  right: -17px;
+  width: 70px;
+  height: 70px;
+  font-family: var(--toon-shout);
+  font-size: 22px;
+  letter-spacing: 0.6px;
+}
+
+.toon-tv-badge small {
+  font-family: var(--toon-type);
+  font-size: 6.5px;
+  letter-spacing: 1.1px;
+}
+
+.toon-tv-brand {
+  font-family: var(--toon-shout);
+  font-size: 15px;
+  letter-spacing: 1.8px;
+}
+
+.toon-tv-off-label {
+  font-family: var(--toon-shout);
+  font-size: clamp(22px, 2.2vw, 32px);
+  letter-spacing: 2.2px;
+}
+
+.toon-tv-off-sub {
+  font-size: 9.5px;
+  letter-spacing: 1.2px;
+}
+
+.toon-leader-num {
+  font-family: var(--toon-shout);
+  font-size: clamp(84px, 12vw, 160px);
+  letter-spacing: 3px;
+}
+
+/* ---------- Broadcast ticker in Bangers ---------- */
+.toon-tick {
+  font-family: var(--toon-shout);
+  font-size: 17px;
+  line-height: 1.15;
+  letter-spacing: 1.6px;
+  padding: 0 15px;
+}
+
+.toon-tick-star {
+  font-size: 12px;
+}
+
+/* ---------- Shelves: colour cels in paper mounts with a star sticker ---------- */
+[data-lw="shelf"] [data-lw="artwork"] {
+  padding: 5px !important;
+  border-width: 3px !important;
+  border-radius: 11px 4px 12px 5px !important;
+  box-shadow: 5px 5px 0 var(--toon-shadow) !important;
+}
+
+[data-lw="shelf"] [data-lw="artwork"]::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 3;
+  width: 24px;
+  height: 24px;
+  background: var(--toon-card-hi);
+  border: 2px solid var(--toon-ink);
+  border-radius: 50%;
+  box-shadow: 1.5px 1.5px 0 var(--toon-shadow);
+  pointer-events: none;
+}
+
+[data-lw="shelf"] [data-lw="artwork"]::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  z-index: 4;
+  width: 16px;
+  height: 16px;
+  background: var(--toon-ink);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.8 6 6.5.8-4.8 4.4 1.3 6.4L12 17l-5.8 3.2 1.3-6.4L2.7 9.4l6.5-.8z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.8 6 6.5.8-4.8 4.4 1.3 6.4L12 17l-5.8 3.2 1.3-6.4L2.7 9.4l6.5-.8z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: rotate(10deg);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  [data-lw="shelf"] [data-lw="artwork"]:hover {
+    transform: translate(-2px, -3px) rotate(-1deg);
+    box-shadow: 8px 8px 0 var(--toon-shadow) !important;
+  }
+}
+
+/* ---------- Film deck player bar ---------- */
+.toon-bar {
+  border-top-width: 4px;
+  background-color: var(--toon-card-hi);
+  background-image: radial-gradient(var(--toon-dot) 1px, transparent 1.3px);
+  background-size: 8px 8px;
+}
+
+.toon-bar::before {
+  top: 4px;
+  height: 6px;
+  opacity: 0.45;
+  background-image: repeating-linear-gradient(90deg, var(--toon-ink) 0 11px, transparent 11px 25px);
+}
+
+.toon-bar-puck {
+  width: 52px;
+  height: 52px;
+  border-width: 3px;
+  box-shadow: 3px 3px 0 var(--toon-shadow);
+}
+
+.toon-bar-title {
+  font-family: var(--toon-display);
+  font-size: 14px;
+  letter-spacing: 0.2px;
+  line-height: 1.15;
+}
+
+.toon-bar-artist {
+  font-size: 15.5px;
+}
+
+.toon-tbtn--play {
+  width: 44px;
+  height: 44px;
+  border-width: 3px;
+  box-shadow: 3px 3px 0 var(--toon-shadow);
+}
+
+.toon-tbtn--play svg {
+  width: 21px;
+  height: 21px;
+}
+
+.toon-panel-btn {
+  width: 34px;
+  height: 34px;
+}
+
+.toon-bar-eq {
+  border-width: 2.5px;
+  border-radius: 9px 4px 10px 5px;
+}
+
+/* ---------- Toon Stage polish ---------- */
+.toon-studio-tvcard {
+  padding-top: 20px;
+}
+
+.toon-studio-tvcard .toon-tv-wrap {
+  margin-top: 4px;
+}
+
+.toon-studio-now .toon-hero-artist {
+  font-size: 18px;
+}
+
+.toon-studio-foot {
+  padding-top: 10px;
+  border-top: 2px dashed var(--toon-line-subtle);
+}
+
+/* ---------- Now Playing: comic splash page header ---------- */
+.toon-np-article {
+  --toon-np-x: 38px;
+  --toon-np-head: 188px;
+  --toon-np-photo: 39%;
+}
+
+.toon-np-head {
+  position: absolute;
+  top: 8px;
+  left: var(--toon-np-x);
+  right: var(--toon-np-x);
+  height: calc(var(--toon-np-head) - 22px);
+  display: flex;
+  flex-direction: column;
+  z-index: 20;
+  color: var(--toon-ink);
+  pointer-events: none;
+}
+
+.toon-np-kicker {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 11px 3px;
+  background: var(--toon-ink);
+  color: var(--toon-card-hi);
+  border-radius: 9px 4px 10px 5px;
+  box-shadow: 3px 3px 0 var(--toon-ghost);
+  font-family: var(--toon-shout);
+  font-size: 17px;
+  line-height: 1.1;
+  letter-spacing: 1.6px;
+  transform: rotate(-1deg);
+  transform-origin: left center;
+}
+
+/* ON AIR lamp on the splash header: dark when paused, red and blinking while playing */
+.toon-np-onair {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 6px 0;
+  background: var(--toon-card-hi);
+  color: var(--toon-ink-soft);
+  border-radius: 5px 2px 6px 3px;
+  font-family: var(--toon-type);
+  font-size: 10.5px;
+  line-height: 1.5;
+  letter-spacing: 1.1px;
+}
+
+.toon-np-onair i {
+  width: 7px;
+  height: 7px;
+  background: var(--toon-ink-faint);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--toon-ink);
+}
+
+body.toon-is-playing .toon-np-onair {
+  background: var(--toon-ink);
+  color: var(--toon-card-hi);
+}
+
+body.toon-is-playing .toon-np-onair i {
+  background: #e23a2e;
+  box-shadow: 0 0 0 1.5px var(--toon-card-hi);
+  animation: toonOnAirBlink 1.2s ease-in-out infinite;
+}
+
+@keyframes toonOnAirBlink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.toon-np-title {
+  margin: 10px 0 0;
+  font-family: var(--toon-display);
+  font-weight: 400;
+  font-size: clamp(28px, 3.3vw, 50px);
+  line-height: 1.04;
+  letter-spacing: 0.3px;
+  color: var(--toon-ink);
+  text-shadow: 3px 3px 0 var(--toon-ghost);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toon-np-deck {
+  margin: 6px 0 0;
+  font-family: var(--toon-hand);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--toon-ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toon-np-byline {
+  display: flex;
+  gap: 18px;
+  margin-top: auto;
+  padding: 6px 0;
+  border-top: 2px solid var(--toon-ink);
+  border-bottom: 3px double var(--toon-ink);
+  font-family: var(--toon-type);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--toon-ink-soft);
+}
+
+.toon-np-byline > span:empty {
+  display: none;
+}
+
+.toon-np-by {
+  color: var(--toon-ink);
+}
+
+.toon-np-date {
+  margin-left: auto;
+}
+
+/* Lead photo: a framed comic panel, never faded into the page */
+.toon-np-article > .pointer-events-none.absolute.overflow-hidden:not([data-lw="ambient-stage"]) {
+  top: var(--toon-np-head) !important;
+  left: var(--toon-np-x) !important;
+  bottom: 52px !important;
+  right: auto !important;
+  width: var(--toon-np-photo) !important;
+  height: auto !important;
+  border: 3.5px solid var(--toon-ink);
+  border-radius: 14px 6px 16px 8px;
+  box-shadow: 8px 8px 0 var(--toon-shadow);
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+.toon-np-article > .pointer-events-none.absolute.overflow-hidden:not([data-lw="ambient-stage"]) > * {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+.toon-np-cap {
+  position: absolute;
+  left: var(--toon-np-x);
+  width: var(--toon-np-photo);
+  bottom: 16px;
+  margin: 0;
+  padding-top: 5px;
+  border-top: 2px dashed var(--toon-line-soft);
+  font-family: var(--toon-hand);
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--toon-ink-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Lyrics column: ruled off from the photo like a comic page gutter */
+.toon-np-article > .absolute.top-0.right-0.bottom-0.z-10 {
+  top: var(--toon-np-head) !important;
+  left: calc(var(--toon-np-x) + var(--toon-np-photo) + 28px) !important;
+  right: var(--toon-np-x) !important;
+  width: auto !important;
+  padding: 0 0 0 26px !important;
+  border-left: 3px solid var(--toon-ink);
+}
+
+.toon-np-article [data-lw="lyrics-view"] {
+  width: 100% !important;
+  max-width: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: none !important;
+}
+
+.toon-np-article .lw-karaoke-scroll {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  padding-top: 22px !important;
+}
+
+.toon-np-article .lw-karaoke-scroll > div {
+  margin: 0 !important;
+  max-width: 62ch !important;
+}
+
+.toon-np-article [data-lw="lyrics-line"] .lw-lyric-main {
+  font-family: var(--toon-hand) !important;
+  font-weight: 700 !important;
+}
+
+.toon-np-article [data-lw="lyrics-line"][data-active="true"] .lw-lyric-main,
+.toon-np-article [data-lw="lyrics-line"][data-active="true"] .lw-lyric-main > span {
+  font-weight: 700 !important;
+}
+
+/* Share and more sit level with the kicker */
+.toon-np-article > .lw-player-controls.right-\[20px\] {
+  top: 4px !important;
+  right: var(--toon-np-x) !important;
+}
+
+.toon-np-article > .lw-player-controls.left-\[20px\] {
+  top: 4px !important;
+}
+
+.toon-np-article > .lw-player-controls.left-\[20px\] ~ .toon-np-head .toon-np-kicker {
+  margin-left: 34px;
+}
+
+/* Minimal layout: same head, centred cover as the lead photo */
+.toon-np-min > .relative.z-10 {
+  padding-top: calc(var(--toon-np-head) + 4px) !important;
+  padding-bottom: 24px !important;
+}
+
+.toon-np-min > .relative.z-10 .flex-col.items-center > h1,
+.toon-np-min > .relative.z-10 .flex-col.items-center > p,
+.toon-np-min > .toon-np-cap {
+  display: none !important;
+}
+
+.toon-np-min > .relative.z-10 .flex-col.items-center > .w-full.overflow-hidden {
+  border: 3.5px solid var(--toon-ink);
+  border-radius: 14px 6px 16px 8px;
+  box-shadow: 8px 8px 0 var(--toon-shadow) !important;
+}
+
+/* Fullscreen Now Playing owns the whole window */
+:root.toon-np-immersive [data-lw="sidebar"] {
+  display: none !important;
+}
+
+:root.toon-np-immersive .toon-np-article > .absolute.top-0.right-0.bottom-0.z-10 {
+  bottom: 100px !important;
+}
+
+:root.toon-np-immersive .toon-np-min > .relative.z-10 {
+  padding-bottom: 96px !important;
+}
+
+:root.toon-np-immersive .toon-np-head {
+  padding-left: 34px;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes toonBurst {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Motion guards for the new pieces ---------- */
+:root[data-toon-wiggle="off"] .toon-tv-burst {
+  animation: none !important;
+}
+
+:root[data-performance="true"] .toon-tv-burst {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toon-tv-burst {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 940px) {
+  .toon-np-article {
+    --toon-np-x: 22px;
+    --toon-np-head: 168px;
+    --toon-np-photo: 36%;
+  }
+}
+
+@media (max-width: 560px) {
+  .toon-cover-price {
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+    margin-left: 8px;
+  }
+
+  .toon-cover-dek {
+    font-size: 17px;
+  }
+
+  .toon-panel-title {
+    font-size: 21px;
+  }
+
+  .toon-np-article {
+    --toon-np-x: 14px;
+    --toon-np-head: 150px;
+    --toon-np-photo: 34%;
+  }
+}
+
+/* ============================================================================
+   18. QUEUE — TV GUIDE LISTINGS
+       Column heads, colour thumbnails, dotted rules, an ON AIR tag on the
+       current show and a compact row rhythm.
+   ========================================================================== */
+
+.toon-queue-card {
+  min-height: 0;
+}
+
+.toon-queue-card [data-toon="queue-body"] {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.toon-queue-cols {
+  display: grid;
+  grid-template-columns: 26px 40px minmax(0, 1fr) auto;
+  gap: 9px;
+  align-items: center;
+  padding: 0 8px 6px 6px;
+  margin-bottom: 3px;
+  border-bottom: 2px solid var(--toon-ink);
+  font-family: var(--toon-type);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: var(--toon-ink-faint);
+}
+
+.toon-queue-cols span:first-child {
+  text-align: center;
+}
+
+.toon-queue-cols span:last-child {
+  text-align: right;
+  min-width: 34px;
+}
+
+.toon-queue-cols--wide {
+  grid-template-columns: 26px 40px minmax(0, 1fr);
+}
+
+.toon-queue-cols--wide span:last-child {
+  display: none;
+}
+
+.toon-queue-list {
+  gap: 0;
+  max-height: 322px;
+  padding: 2px 4px 0 0;
+}
+
+.toon-queue-item {
+  padding: 0;
+}
+
+.toon-queue-list:not(.toon-queue-list--wide) .toon-queue-item + .toon-queue-item {
+  border-top: 2px dashed var(--toon-line-subtle);
+}
+
+.toon-qrow {
+  grid-template-columns: 26px 40px minmax(0, 1fr) auto;
+  gap: 9px;
+  padding: 6px 8px 6px 6px;
+  border-radius: 9px 4px 10px 5px;
+}
+
+@media (hover: hover) {
+  .toon-qrow:hover {
+    background: var(--toon-wash);
+    border-color: var(--toon-line-subtle);
+    transform: none;
+  }
+}
+
+.toon-qrow.is-current,
+.toon-qrow.is-current:hover {
+  background: var(--toon-ink);
+  color: var(--toon-card-hi);
+  border-color: var(--toon-ink);
+  box-shadow: 3px 3px 0 var(--toon-ghost);
+  transform: none;
+}
+
+.toon-qnum {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.toon-qrow.is-current .toon-qnum {
+  opacity: 1;
+}
+
+.toon-qmeta {
+  gap: 1px;
+}
+
+.toon-qtitle-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.toon-qtitle {
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.toon-qnow {
+  flex: none;
+  padding: 1px 5px 0;
+  background: var(--toon-card-hi);
+  color: var(--toon-ink);
+  border-radius: 5px 2px 6px 3px;
+  font-family: var(--toon-shout);
+  font-size: 11px;
+  line-height: 1.25;
+  letter-spacing: 0.9px;
+  transform: rotate(-1.5deg);
+}
+
+.toon-qartist {
+  font-size: 13px;
+  line-height: 1.15;
+  opacity: 0.75;
+}
+
+.toon-qrow.is-current .toon-qartist {
+  opacity: 0.85;
+}
+
+.toon-qdur {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.8;
+  min-width: 34px;
+  text-align: right;
+}
+
+.toon-qdur:empty {
+  display: none;
+}
+
+.toon-qthumb {
+  width: 40px;
+  height: 40px;
+  border-width: 2px;
+  border-radius: 7px 3px 8px 4px;
+  box-shadow: 2px 2px 0 var(--toon-shadow);
+}
+
+.toon-qrow.is-current .toon-qthumb {
+  border-color: var(--toon-card-hi);
+  box-shadow: 2px 2px 0 var(--toon-ghost);
+}
+
+.toon-queue-list--wide {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 4px 14px;
+  max-height: 304px;
+}
+
+.toon-queue-list--wide .toon-qrow {
+  grid-template-columns: 26px 40px minmax(0, 1fr);
+}
+
+.toon-queue-list--wide .toon-qdur {
+  display: none;
+}
+
+/* ON AIR pill sits beside CH 03, clear of the starburst badge */
+.toon-tv-onair {
+  top: 9px;
+  left: 64px;
+  right: auto;
+}
+
+.toon-panel-foot {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+@media (max-width: 560px) {
+  .toon-queue-list {
+    max-height: 250px;
+  }
+
+  .toon-queue-cols,
+  .toon-qrow {
+    grid-template-columns: 24px 36px minmax(0, 1fr) auto;
+    gap: 7px;
+  }
+
+  .toon-qthumb {
+    width: 36px;
+    height: 36px;
+  }
+
+  .toon-qtitle {
+    font-size: 15.5px;
+  }
+
+  .toon-qnow {
+    display: none;
+  }
+}
+
+/* Native right queue panel: match the comic paper chrome */
+[data-lw="queue-panel"] input:not([type="range"]) {
+  background: var(--toon-card) !important;
+  color: var(--toon-ink) !important;
+  border: 2.5px solid var(--toon-ink) !important;
+  border-radius: var(--toon-wobble-frame-sm) !important;
+  font-family: var(--toon-hand) !important;
+}
+
+[data-lw="queue-panel"] input::placeholder {
+  color: var(--toon-ink-faint) !important;
+}
+
+[data-lw="queue-panel"] img {
+  border: 2px solid var(--toon-ink);
+  border-radius: 7px 3px 8px 4px;
+  box-shadow: 2px 2px 0 var(--toon-shadow);
+}
+
+/* ============================================================================
+   19. HORIZONTAL NAVIGATION BAR — the app rail becomes a comic section strip
+       across the top, with icon + label tabs. Laid over the page like a
+       masthead, so the page scrolls under it. Same pattern as Liner Notes.
+   ========================================================================== */
+
+:root {
+  --lw-rail-collapsed: 0px;
+  --lw-rail-expanded: 0px;
+  --toon-nav-h: 50px;
+}
+
+/* Stack the rail over the page instead of beside it */
+div:has(> [data-lw="sidebar"]) {
+  flex-direction: column !important;
+}
+
+/* The strip hugs its tabs and sits in the window centre */
+[data-lw="sidebar"],
+[data-lw="sidebar"].rail {
+  position: absolute !important;
+  inset: 8px auto auto 50% !important;
+  transform: translateX(-50%) !important;
+  flex: none !important;
+  width: max-content !important;
+  min-width: 0 !important;
+  max-width: calc(100% - 28px) !important;
+  height: var(--toon-nav-h) !important;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  background: var(--toon-card-hi) !important;
+  border: 3px solid var(--toon-ink) !important;
+  border-radius: 16px 7px 18px 8px / 9px 18px 8px 16px !important;
+  box-shadow: 4px 4px 0 var(--toon-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: hidden !important;
+  z-index: 15 !important;
+}
+
+/* Room at the top of each page so nothing hides under the strip. Where the
+   page scrolls in a known scroller, the room goes inside it. */
+:root:not(.toon-np-immersive) :is(
+  [data-lw="main-stage"] > .lw-scroll,
+  [data-lw="main-stage"] > * > .stage-scroll,
+  [data-lw="main-stage"] > :not(.lw-scroll, .absolute, :has(> .stage-scroll)),
+  [data-lw="now-playing"]
+) {
+  padding-top: calc(var(--toon-nav-h) + 24px) !important;
+}
+
+[data-lw="sidebar"] .rail-nav,
+[data-lw="sidebar"] .rail-scroll,
+[data-lw="sidebar"] .rail-group {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 2px !important;
+  overflow: visible !important;
+}
+
+[data-lw="sidebar"] .rail-nav {
+  width: auto !important;
+}
+
+/* All groups stay together in one centred row */
+[data-lw="sidebar"] .rail-nav > .rail-group:last-child {
+  margin-left: 0 !important;
+}
+
+[data-lw="sidebar"] .rail-sep,
+[data-lw="sidebar"] .rail-bottom-sep {
+  display: block !important;
+  flex: 0 0 2px !important;
+  width: 2px !important;
+  height: 20px !important;
+  min-height: 20px !important;
+  margin: 0 4px !important;
+  background: var(--toon-line-subtle) !important;
+  border-radius: 2px;
+}
+
+[data-lw="sidebar"] .rail-bottom-sep {
+  display: none !important;
+}
+
+[data-lw="sidebar"] .rail-icon {
+  width: 18px !important;
+  min-width: 18px !important;
+  justify-content: center !important;
+}
+
+[data-lw="sidebar"] .rail-label {
+  display: inline !important;
+  position: static !important;
+  width: auto !important;
+  opacity: 1 !important;
+  transform: none !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+
+[data-lw="sidebar-item"],
+[data-lw="sidebar"] .rail-item {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: 36px !important;
+  margin: 0 !important;
+  padding: 0 9px !important;
+  gap: 6px !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+
+/* Nothing to collapse any more */
+[data-lw="title-bar"] button[aria-label="Toggle navigation"] {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  [data-lw="sidebar"],
+  [data-lw="sidebar"].rail {
+    max-width: calc(100% - 20px) !important;
+    padding: 0 4px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scrollbar-width: none !important;
+  }
+
+  [data-lw="sidebar"] .rail-label {
+    font-size: 13.5px !important;
+  }
+}
+
+/* ---------- Right queue panel contrast (Night Reel and all stocks) ----------
+   The app paints its own muted rows and labels in this panel. Force them to
+   our ink colours so every label, title, icon and disabled action stays
+   readable on the panel background. */
+[data-lw="queue-panel"] :is(h1, h2, h3, h4, span, p, div, label, button, strong, small) {
+  color: var(--toon-ink) !important;
+  text-shadow: none !important;
+}
+
+[data-lw="queue-panel"] :is(svg, .lw-glyph) {
+  color: inherit !important;
+}
+
+[data-lw="queue-panel"] :is(button, [role="button"]) {
+  border-color: var(--toon-line-subtle) !important;
+}
+
+[data-lw="queue-panel"] button:disabled,
+[data-lw="queue-panel"] [aria-disabled="true"] {
+  color: var(--toon-ink-soft) !important;
+  opacity: 0.7 !important;
+}
+
+[data-lw="queue-panel"] button:not(:disabled):hover {
+  background: var(--toon-wash-strong) !important;
+}
+
+[data-lw="queue-panel"] ::placeholder {
+  color: var(--toon-ink-faint) !important;
+  opacity: 1 !important;
+}
+
+[data-lw="queue-panel"] hr,
+[data-lw="queue-panel"] [role="separator"] {
+  border-color: var(--toon-line-subtle) !important;
+}
+
+/* ============================================================================
+   20. 3.0 — ANIMATIONS, FLOATING INK DOCK,
+       360 FLIP CEL & 45 RPM CARTOON TURNTABLE (Dusk + Liner Notes + Bubblegum 360)
+   ========================================================================== */
+
+:root {
+  --toon-bass: 0;
+  --toon-mid: 0;
+  --toon-high: 0;
+  --toon-rms: 0;
+  --toon-spring: cubic-bezier(0.22, 1.32, 0.36, 1);
+}
+
+.toon-hero::before {
+  background-image: radial-gradient(var(--toon-halftone) 1.8px, transparent 2.2px) !important;
+  background-size: 11px 11px !important;
+}
+
+.toon-hero::after {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- Floating Ink-Deck Player Dock (Dusk floating dock x Cartoon Film Deck) ---------- */
+[data-lw="player-bar"] {
+  background: transparent !important;
+  border-top: 0 !important;
+  box-shadow: none !important;
+  padding: 0 20px 10px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.toon-bar {
+  position: relative;
+  border: 3px solid var(--toon-ink) !important;
+  border-radius: 20px 8px 22px 10px / 10px 22px 8px 20px !important;
+  box-shadow:
+    5px 5px 0 var(--toon-shadow),
+    inset 0 2px 0 rgba(255, 255, 255, 0.28) !important;
+  background: var(--toon-card-hi) !important;
+  background-image: radial-gradient(var(--toon-dot) 1px, transparent 1.3px) !important;
+  background-size: 8px 8px !important;
+  transition: transform 220ms var(--toon-spring), box-shadow 220ms var(--toon-ease);
+}
+
+.toon-bar.is-playing .toon-bar-puck {
+  transform: scale(calc(1 + var(--toon-bass, 0) * 0.065));
+}
+
+.toon-bar.is-changing .toon-bar-puck {
+  animation: toonPuckSpinPop 520ms var(--toon-spring) both;
+}
+
+.toon-bar.is-changing .toon-bar-meta {
+  animation: toonSlideSnap 420ms var(--toon-spring) both;
+}
+
+.toon-bar.is-nudge-next {
+  animation: toonNudgeRight 240ms var(--toon-spring);
+}
+
+.toon-bar.is-nudge-prev {
+  animation: toonNudgeLeft 240ms var(--toon-spring);
+}
+
+.toon-hero.is-nudge-next {
+  animation: toonNudgeRight 260ms var(--toon-spring);
+}
+
+.toon-hero.is-nudge-prev {
+  animation: toonNudgeLeft 260ms var(--toon-spring);
+}
+
+.toon-time--dur.is-clickable {
+  cursor: pointer;
+  padding: 1px 4px;
+  border-radius: 5px;
+  transition: background 140ms var(--toon-ease), transform 140ms var(--toon-ease);
+}
+
+@media (hover: hover) {
+  .toon-time--dur.is-clickable:hover {
+    background: var(--toon-wash-strong);
+    color: var(--toon-ink);
+    transform: translateY(-1px);
+  }
+}
+
+/* ---------- Subtle Lift, Tilt & Hover Animations Across Cards, Nav, Tiles & Rows ---------- */
+[data-lw="sidebar-item"],
+[data-lw="sidebar"] .rail-item {
+  transition:
+    transform 170ms var(--toon-spring),
+    background 150ms var(--toon-ease),
+    color 150ms var(--toon-ease),
+    box-shadow 170ms var(--toon-ease) !important;
+}
+
+@media (hover: hover) {
+  [data-lw="sidebar-item"]:hover,
+  [data-lw="sidebar"] .rail-item:hover {
+    transform: translateY(-2px) rotate(-1.2deg) !important;
+    box-shadow: 2.5px 2.5px 0 var(--toon-ghost) !important;
+  }
+}
+
+[data-lw="sidebar-item"][data-active="true"] {
+  animation: toonNavPop 320ms var(--toon-spring);
+}
+
+/* Shelf Cards & Library Grids: subtle hover lift + rotated corner star sticker pop */
+[data-lw="shelf"] .lw-card-skip,
+[data-lw="shelf"] button:has(img),
+[data-lw="shelf"] a:has(img),
+[data-lw="main-stage"] .card-grid > *,
+[data-lw="main-stage"] .result-grid > * {
+  transition:
+    transform 210ms var(--toon-spring),
+    box-shadow 210ms var(--toon-ease) !important;
+}
+
+@media (hover: hover) {
+  [data-lw="shelf"] .lw-card-skip:hover,
+  [data-lw="shelf"] button:has(img):hover,
+  [data-lw="shelf"] a:has(img):hover,
+  [data-lw="main-stage"] .card-grid > *:hover,
+  [data-lw="main-stage"] .result-grid > *:hover {
+    transform: translate(-2px, -5px) rotate(-1deg) !important;
+  }
+
+  [data-lw="shelf"] .lw-card-skip:hover [data-lw="artwork"]::after,
+  [data-lw="shelf"] button:has(img):hover [data-lw="artwork"]::after,
+  [data-lw="shelf"] a:has(img):hover [data-lw="artwork"]::after {
+    transform: scale(1.16) rotate(18deg);
+    transition: transform 220ms var(--toon-spring);
+  }
+
+  [data-lw="shelf"] .lw-card-skip:hover [data-lw="artwork"]::before,
+  [data-lw="shelf"] button:has(img):hover [data-lw="artwork"]::before,
+  [data-lw="shelf"] a:has(img):hover [data-lw="artwork"]::before {
+    transform: rotate(34deg) scale(1.18);
+    transition: transform 220ms var(--toon-spring);
+  }
+}
+
+[data-lw="shelf"] .lw-card-skip:active,
+[data-lw="main-stage"] .card-grid > *:active {
+  transform: translate(1px, 2px) scale(0.97) !important;
+}
+
+/* Staggered lift cascade for shelves, queue items, stats tiles & store cards */
+@media (prefers-reduced-motion: no-preference) {
+  [data-lw="shelf"] {
+    animation: toonRise 420ms var(--toon-ease) both;
+  }
+  [data-lw="shelf"]:nth-of-type(2) { animation-delay: 60ms; }
+  [data-lw="shelf"]:nth-of-type(3) { animation-delay: 120ms; }
+  [data-lw="shelf"]:nth-of-type(4) { animation-delay: 180ms; }
+
+  .toon-queue-item {
+    animation: toonRowSlide 320ms var(--toon-ease) both;
+  }
+  .toon-queue-item:nth-child(1) { animation-delay: 20ms; }
+  .toon-queue-item:nth-child(2) { animation-delay: 45ms; }
+  .toon-queue-item:nth-child(3) { animation-delay: 70ms; }
+  .toon-queue-item:nth-child(4) { animation-delay: 95ms; }
+  .toon-queue-item:nth-child(5) { animation-delay: 120ms; }
+  .toon-queue-item:nth-child(6) { animation-delay: 145ms; }
+  .toon-queue-item:nth-child(7) { animation-delay: 170ms; }
+  .toon-queue-item:nth-child(8) { animation-delay: 195ms; }
+
+  [data-lw="stats-tile"],
+  [data-lw="plugin-store-card"] {
+    animation: toonRise 380ms var(--toon-ease) both;
+    transition: transform 190ms var(--toon-spring), box-shadow 190ms var(--toon-ease) !important;
+  }
+  [data-lw="stats-tile"]:nth-child(2) { animation-delay: 55ms; }
+  [data-lw="stats-tile"]:nth-child(3) { animation-delay: 110ms; }
+  [data-lw="stats-tile"]:nth-child(4) { animation-delay: 165ms; }
+}
+
+@media (hover: hover) {
+  [data-lw="stats-tile"]:hover,
+  [data-lw="plugin-store-card"]:hover {
+    transform: translate(-2px, -3px) rotate(-0.5deg) !important;
+    box-shadow: 7px 7px 0 var(--toon-shadow) !important;
+  }
+
+  [data-lw="track-row"]:hover {
+    transform: translateX(4px);
+    box-shadow: 3px 3px 0 var(--toon-ghost);
+  }
+
+  .toon-qrow:hover {
+    transform: translateX(4px);
+    box-shadow: 3px 3px 0 var(--toon-ghost);
+  }
+}
+
+/* Gentle Idle Breathing & Beat Response (when Line Boil is ON) */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-toon-wiggle="on"] .toon-tv-badge {
+    animation: toonBadgeBob 4.6s ease-in-out infinite;
+  }
+
+  :root[data-toon-wiggle="on"] .toon-cover-price {
+    animation: toonPriceRock 5.4s ease-in-out infinite;
+  }
+
+  :root[data-toon-wiggle="on"] .toon-title-star {
+    animation: toonStarTwinkle 3.8s ease-in-out infinite;
+  }
+
+  :root[data-toon-wiggle="on"] .toon-is-playing .toon-qrow.is-current .toon-qnow {
+    animation: toonOnAirPulse 1.8s ease-in-out infinite;
+  }
+}
+
+.toon-tv-burst-pulse {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transform: scale(calc(1 + var(--toon-bass, 0) * 0.08));
+  transition: transform 80ms linear;
+}
+
+.toon-tv.is-playing .toon-tv-grille span:nth-child(1) {
+  transform: scaleX(calc(0.92 + var(--toon-bass, 0) * 0.14));
+}
+.toon-tv.is-playing .toon-tv-grille span:nth-child(2) {
+  transform: scaleX(calc(0.92 + var(--toon-mid, 0) * 0.16));
+}
+.toon-tv.is-playing .toon-tv-grille span:nth-child(3) {
+  transform: scaleX(calc(0.92 + var(--toon-high, 0) * 0.14));
+}
+
+/* ---------- Song-Change Broadcast Choreography (Hero, Studio, Queue, Now Playing) ---------- */
+.toon-sfx-pop {
+  position: absolute;
+  top: -12px;
+  right: 12px;
+  z-index: 8;
+  padding: 4px 13px 3px;
+  background: var(--toon-card-hi);
+  color: var(--toon-ink);
+  border: 3px solid var(--toon-ink);
+  border-radius: 50% 44% 54% 46% / 46% 54% 44% 50%;
+  box-shadow: 4px 4px 0 var(--toon-shadow);
+  font-family: var(--toon-shout);
+  font-size: 18px;
+  line-height: 1.1;
+  letter-spacing: 1.6px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.3) rotate(-14deg);
+}
+
+.toon-sfx-pop.is-pop {
+  animation: toonSfxPop 680ms var(--toon-spring) both;
+}
+
+.toon-tv.is-changing .toon-knob {
+  animation: toonKnobSnap 420ms var(--toon-spring) both;
+}
+
+.toon-hero.is-changing .toon-hero-title,
+.toon-studio.is-changing .toon-studio-now .toon-hero-title {
+  animation: toonTitleSnap 440ms var(--toon-spring) both;
+}
+
+.toon-hero.is-changing .toon-hero-artist,
+.toon-studio.is-changing .toon-studio-now .toon-hero-artist {
+  animation: toonArtistPop 460ms var(--toon-spring) 45ms both;
+}
+
+.toon-hero.is-changing .toon-stamp {
+  animation: toonStampSlam 460ms var(--toon-spring) both;
+}
+
+.toon-hero.is-changing .toon-hero-chips,
+.toon-studio.is-changing .toon-hero-chips {
+  animation: toonChipWave 420ms var(--toon-ease) 70ms both;
+}
+
+.toon-qrow.is-current {
+  animation: toonRowPop 360ms var(--toon-spring) both;
+}
+
+
+/* Now Playing Fullscreen / Immersive Player Bar (90s Ink Deck) */
+[data-lw="immersive-player-dock"] {
+  background: var(--toon-card-hi) !important;
+  color: var(--toon-ink) !important;
+  border: 3px solid var(--toon-ink) !important;
+  border-radius: 20px 8px 22px 10px / 10px 22px 8px 20px !important;
+  box-shadow: 5px 5px 0 var(--toon-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  z-index: 45 !important;
+}
+
+[data-lw="immersive-player-dock"] :is(.dock-title, .dock-artist, .dock-time, span, button) {
+  color: var(--toon-ink);
+}
+
+[data-lw="immersive-player-dock"] .dock-title {
+  font-family: var(--toon-display) !important;
+  font-weight: 400 !important;
+  color: var(--toon-ink) !important;
+}
+
+[data-lw="immersive-player-dock"] .dock-artist,
+[data-lw="immersive-player-dock"] .dock-time {
+  color: var(--toon-ink-soft) !important;
+}
+
+[data-lw="immersive-player-dock"] .dock-glyph {
+  border-radius: 9px 4px 10px 5px !important;
+  color: var(--toon-ink) !important;
+  transition: transform 140ms var(--toon-spring), background 140ms var(--toon-ease);
+}
+
+[data-lw="immersive-player-dock"] .dock-glyph:hover:not(:disabled) {
+  background: var(--toon-wash-strong) !important;
+  transform: rotate(-4deg) scale(1.06);
+}
+
+[data-lw="immersive-player-dock"] .dock-glyph[aria-pressed="true"] {
+  background: var(--toon-ink) !important;
+  color: var(--toon-card-hi) !important;
+}
+
+[data-lw="immersive-player-dock"] .dock-play {
+  background: var(--toon-ink) !important;
+  color: var(--toon-card-hi) !important;
+  border: 2.5px solid var(--toon-ink) !important;
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50% !important;
+  box-shadow: 3px 3px 0 var(--toon-ghost) !important;
+}
+
+[data-lw="immersive-player-dock"] .lw-slider {
+  --lw-slider-track: var(--toon-line-subtle);
+  --lw-slider-fill: var(--toon-ink);
+}
+
+[data-lw="now-playing"] .lw-player-controls {
+  z-index: 35 !important;
+  pointer-events: auto !important;
+}
+
+[data-lw="now-playing"] .lw-player-controls button {
+  background: var(--toon-card-hi) !important;
+  color: var(--toon-ink) !important;
+  border: 2.5px solid var(--toon-ink) !important;
+  border-radius: 11px 5px 12px 6px !important;
+  box-shadow: 3px 3px 0 var(--toon-shadow) !important;
+}
+
+[data-lw="now-playing"] .lw-player-controls button:hover {
+  background: var(--toon-ink) !important;
+  color: var(--toon-card-hi) !important;
+  transform: translate(-1px, -1px) rotate(-2deg);
+}
+
+.toon-np-head.is-changing .toon-np-title {
+  animation: toonTitleSnap 440ms var(--toon-spring) both;
+}
+
+.toon-np-head.is-changing .toon-np-kicker {
+  animation: toonStampSlam 440ms var(--toon-spring) both;
+}
+
+/* ---------- 3-Mode Comic Hero Switcher (TV SET / FLIP CEL / 45 RPM) ---------- */
+.toon-prop-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  gap: 2px;
+  margin-left: auto;
+  background: var(--toon-card);
+  border: 2px solid var(--toon-ink);
+  border-radius: 12px 5px 13px 6px;
+  box-shadow: 2px 2px 0 var(--toon-ghost);
+}
+
+.toon-prop-btn {
+  padding: 3px 9px 2px;
+  border: 0;
+  border-radius: 9px 4px 10px 4px;
+  background: transparent;
+  color: var(--toon-ink-soft);
+  font-family: var(--toon-type);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 150ms var(--toon-ease), color 150ms var(--toon-ease), transform 150ms var(--toon-spring);
+}
+
+@media (hover: hover) {
+  .toon-prop-btn:hover {
+    color: var(--toon-ink);
+    background: var(--toon-wash-strong);
+  }
+}
+
+.toon-prop-btn.is-active {
+  background: var(--toon-ink);
+  color: var(--toon-card-hi);
+  transform: rotate(-1deg);
+}
+
+.toon-tv-wrap[data-prop="tv"] .toon-flip-stage,
+.toon-tv-wrap[data-prop="tv"] .toon-wax-stage,
+.toon-tv-wrap[data-prop="flip"] .toon-tv,
+.toon-tv-wrap[data-prop="flip"] .toon-wax-stage,
+.toon-tv-wrap[data-prop="vinyl"] .toon-tv,
+.toon-tv-wrap[data-prop="vinyl"] .toon-flip-stage {
+  display: none !important;
+}
+
+.toon-tv-wrap.is-prop-entering > :not(.toon-tv-burst-pulse):not(.toon-sfx-pop) {
+  animation: toonPropIn 380ms var(--toon-spring) both;
+}
+
+/* Quick Channel-Flip Ears flanking the TV (subtle, appears cleanly on hover/focus) */
+.toon-tv-ear {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  width: 28px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: var(--toon-card-hi);
+  color: var(--toon-ink);
+  border: 2.5px solid var(--toon-ink);
+  border-radius: 11px 4px 12px 5px;
+  box-shadow: 2.5px 2.5px 0 var(--toon-shadow);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-50%) scale(0.88);
+  transition: opacity 160ms var(--toon-ease), transform 180ms var(--toon-spring), background 140ms var(--toon-ease);
+}
+
+.toon-tv-ear svg {
+  width: 15px;
+  height: 15px;
+}
+
+.toon-tv-ear--prev { left: -12px; }
+.toon-tv-ear--next { right: -12px; }
+
+@media (hover: hover) {
+  .toon-tv:hover .toon-tv-ear,
+  .toon-tv:focus-within .toon-tv-ear {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+  .toon-tv-ear:hover {
+    background: var(--toon-ink);
+    color: var(--toon-card-hi);
+    transform: translateY(-50%) scale(1.08);
+  }
+}
+
+/* ---------- Prop 2: FLIP CEL — 360° Interactive Cartoon Sleeve (Bubblegum 360 x Liner Notes) ---------- */
+.toon-flip-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 6px auto 0;
+}
+
+.toon-flip-scene {
+  position: relative;
+  width: 288px;
+  height: 288px;
+  perspective: 1100px;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.toon-flip-scene:active {
+  cursor: grabbing;
+}
+
+.toon-flip-obj {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 520ms var(--toon-spring);
+}
+
+.toon-flip-obj.is-dragging {
+  transition: none !important;
+}
+
+.toon-flip-slab {
+  position: absolute;
+  inset: 2px;
+  background: var(--toon-ink);
+  border-radius: 14px 6px 16px 8px;
+  pointer-events: none;
+}
+
+.toon-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--toon-card-hi);
+  border: 3.5px solid var(--toon-ink);
+  border-radius: 16px 7px 18px 9px / 9px 18px 7px 16px;
+  box-shadow: 7px 7px 0 var(--toon-shadow);
+  overflow: hidden;
+}
+
+.toon-flip-front {
+  transform: translateZ(6px);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  background: var(--toon-card-hi);
+}
+
+.toon-flip-artbox {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 3px solid var(--toon-ink);
+  border-radius: 10px 4px 12px 5px;
+  background: var(--toon-screen);
+  overflow: hidden;
+}
+
+.toon-flip-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.toon-flip-stamp {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 4px 10px 3px;
+  background: var(--toon-card-hi);
+  color: var(--toon-ink);
+  border: 2.5px solid var(--toon-ink);
+  border-radius: 8px 3px 9px 4px;
+  box-shadow: 3px 3px 0 var(--toon-shadow);
+  font-family: var(--toon-shout);
+  font-size: 14px;
+  letter-spacing: 1.4px;
+  transform: rotate(-7deg);
+  pointer-events: none;
+}
+
+.toon-flip-cat {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  padding: 2px 7px;
+  background: var(--toon-ink);
+  color: var(--toon-card-hi);
+  border-radius: 6px 2px 6px 2px;
+  font-family: var(--toon-type);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.toon-flip-obj.is-stamp-slam .toon-flip-stamp {
+  animation: toonStampSlam 460ms var(--toon-spring) both;
+}
+
+.toon-flip-back {
+  transform: rotateY(180deg) translateZ(6px);
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background:
+    radial-gradient(var(--toon-dot) 1px, transparent 1.3px),
+    var(--toon-card-hi);
+  background-size: 9px 9px;
+  color: var(--toon-ink);
+}
+
+.toon-sleeve-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  border-bottom: 2.5px solid var(--toon-ink);
+  font-family: var(--toon-type);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.toon-sleeve-title {
+  margin: 0;
+  font-family: var(--toon-display);
+  font-size: 16px;
+  line-height: 1.1;
+  color: var(--toon-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toon-sleeve-artist {
+  font-family: var(--toon-hand);
+  font-size: 13.5px;
+  color: var(--toon-ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toon-sleeve-swatches {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.toon-swatch-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid var(--toon-ink);
+  box-shadow: 1.5px 1.5px 0 var(--toon-shadow);
+}
+
+.toon-sleeve-list {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  min-height: 0;
+  border-top: 2px dashed var(--toon-line-subtle);
+  padding-top: 6px;
+}
+
+.toon-sleeve-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  background: var(--toon-card);
+  border: 1.5px solid var(--toon-line-subtle);
+  border-radius: 7px 3px 7px 3px;
+  color: var(--toon-ink);
+  font-family: var(--toon-hand);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 140ms var(--toon-ease), background 140ms var(--toon-ease);
+}
+
+.toon-sleeve-item:hover {
+  background: var(--toon-wash-strong);
+  transform: translateX(3px);
+}
+
+.toon-sleeve-item.is-cur {
+  background: var(--toon-ink);
+  color: var(--toon-card-hi);
+  border-color: var(--toon-ink);
+}
+
+.toon-flip-ctl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toon-flip-ctl .toon-chip {
+  cursor: pointer;
+  transition: transform 140ms var(--toon-spring), background 140ms var(--toon-ease);
+}
+
+.toon-flip-ctl .toon-chip:hover {
+  background: var(--toon-ink);
+  color: var(--toon-card-hi);
+  transform: translateY(-1px);
+}
+
+/* ---------- Prop 3: 45 RPM — Hand-Inked Cartoon Turntable (Bubblegum 360 Vinyl in 90s Ink) ---------- */
+.toon-wax-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 340px;
+  margin: 6px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.toon-wax-plinth {
+  position: relative;
+  width: 288px;
+  height: 274px;
+  padding: 14px;
+  background:
+    radial-gradient(var(--toon-halftone) 1.5px, transparent 1.9px),
+    var(--toon-card);
+  background-size: 10px 10px;
+  border: 3.5px solid var(--toon-ink);
+  border-radius: 22px 10px 24px 12px / 12px 24px 10px 22px;
+  box-shadow: 7px 7px 0 var(--toon-shadow);
+  display: grid;
+  place-items: center;
+}
+
+.toon-wax-disc {
+  position: relative;
+  width: 226px;
+  height: 226px;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle at center, #141210 0 5px, #24201c 5.5px 7px, #141210 7.5px 11px);
+  border: 3.5px solid var(--toon-ink);
+  box-shadow:
+    0 0 0 4px var(--toon-card-hi),
+    4px 5px 0 var(--toon-shadow);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  animation: toonSpin 4.4s linear infinite;
+  animation-play-state: paused;
+}
+
+.toon-wax-stage.is-playing .toon-wax-disc {
+  animation-play-state: running;
+}
+
+.toon-wax-shine {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 25deg,
+    transparent 0 42deg,
+    rgba(255, 255, 255, 0.14) 55deg 78deg,
+    transparent 92deg 222deg,
+    rgba(255, 255, 255, 0.11) 236deg 260deg,
+    transparent 276deg 360deg
+  );
+  pointer-events: none;
+}
+
+.toon-wax-label {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--toon-card-hi);
+  background: var(--toon-ink);
+  display: grid;
+  place-items: center;
+}
+
+.toon-wax-label img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.toon-wax-spindle {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--toon-card-hi);
+  border: 3px solid var(--toon-ink);
+  z-index: 2;
+}
+
+.toon-wax-arm {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 58px;
+  height: 160px;
+  transform-origin: 42px 18px;
+  transform: rotate(-22deg);
+  transition: transform 360ms var(--toon-spring);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.toon-wax-stage.is-playing .toon-wax-arm {
+  transform: rotate(10deg);
+}
+
+.toon-wax-stage.is-hopping .toon-wax-arm {
+  animation: toonNeedleHop 540ms var(--toon-spring) both;
+}
+
+.toon-wax-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  padding: 2px 7px;
+  background: var(--toon-ink);
+  color: var(--toon-card-hi);
+  border-radius: 6px 2px 7px 3px;
+  font-family: var(--toon-type);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* ---------- New 3.0 Keyframes (GPU transform & opacity only) ---------- */
+@keyframes toonSfxPop {
+  0% { opacity: 0; transform: scale(0.3) rotate(-18deg); }
+  22% { opacity: 1; transform: scale(1.16) rotate(5deg); }
+  55% { opacity: 1; transform: scale(1) rotate(-4deg); }
+  100% { opacity: 0; transform: translateY(-10px) scale(0.92) rotate(-6deg); }
+}
+
+@keyframes toonPuckSpinPop {
+  0% { transform: scale(0.88) rotate(-25deg); }
+  45% { transform: scale(1.14) rotate(195deg); }
+  100% { transform: scale(1) rotate(360deg); }
+}
+
+@keyframes toonSlideSnap {
+  0% { opacity: 0; transform: translateX(14px); }
+  65% { opacity: 1; transform: translateX(-2px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes toonTitleSnap {
+  0% { opacity: 0.25; transform: translateX(16px) translateY(3px); }
+  70% { opacity: 1; transform: translateX(-2px) translateY(0); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes toonArtistPop {
+  0% { opacity: 0.25; transform: translateY(6px) scale(0.95) rotate(-1.5deg); }
+  70% { opacity: 1; transform: translateY(-1px) scale(1.02) rotate(-0.5deg); }
+  100% { opacity: 1; transform: rotate(-0.5deg); }
+}
+
+@keyframes toonStampSlam {
+  0% { opacity: 0; transform: scale(1.5) rotate(-14deg); }
+  55% { opacity: 1; transform: scale(0.92) rotate(-3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-1.6deg); }
+}
+
+@keyframes toonChipWave {
+  0% { opacity: 0.25; transform: translateY(5px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes toonKnobSnap {
+  0% { transform: rotate(-28deg) scale(1); }
+  50% { transform: rotate(190deg) scale(1.15); }
+  100% { transform: rotate(332deg) scale(1); }
+}
+
+@keyframes toonRowPop {
+  0% { transform: scale(0.97) translateX(-4px); }
+  60% { transform: scale(1.015) translateX(2px); }
+  100% { transform: none; }
+}
+
+@keyframes toonRowSlide {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes toonNavPop {
+  0% { transform: scale(0.94) rotate(-2deg); }
+  55% { transform: scale(1.05) rotate(-0.3deg); }
+  100% { transform: rotate(-0.6deg); }
+}
+
+@keyframes toonBadgeBob {
+  0%, 100% { transform: rotate(9deg) translateY(0); }
+  50% { transform: rotate(5deg) translateY(-4px); }
+}
+
+@keyframes toonPriceRock {
+  0%, 100% { transform: rotate(9deg) scale(1); }
+  50% { transform: rotate(14deg) scale(1.04); }
+}
+
+@keyframes toonStarTwinkle {
+  0%, 100% { transform: rotate(14deg) scale(1); }
+  50% { transform: rotate(28deg) scale(1.18); }
+}
+
+@keyframes toonOnAirPulse {
+  0%, 100% { opacity: 1; transform: rotate(-1.5deg) scale(1); }
+  50% { opacity: 0.85; transform: rotate(-2.5deg) scale(1.06); }
+}
+
+@keyframes toonPropIn {
+  0% { opacity: 0; transform: scale(0.92) rotate(-1.5deg); }
+  70% { opacity: 1; transform: scale(1.02) rotate(0.4deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes toonNeedleHop {
+  0% { transform: rotate(10deg); }
+  35% { transform: rotate(-18deg); }
+  75% { transform: rotate(13deg); }
+  100% { transform: rotate(10deg); }
+}
+
+@keyframes toonNudgeRight {
+  0% { transform: translateX(0); }
+  45% { transform: translateX(7px) rotate(0.4deg); }
+  100% { transform: none; }
+}
+
+@keyframes toonNudgeLeft {
+  0% { transform: translateX(0); }
+  45% { transform: translateX(-7px) rotate(-0.4deg); }
+  100% { transform: none; }
+}
+
+/* ---------- Performance & Reduced Motion Guards for 3.0 Additions ---------- */
+:root[data-toon-wiggle="off"] .toon-tv-badge,
+:root[data-toon-wiggle="off"] .toon-cover-price,
+:root[data-toon-wiggle="off"] .toon-title-star,
+:root[data-toon-wiggle="off"] .toon-tv-burst-pulse,
+:root[data-toon-wiggle="off"] .toon-qnow {
+  animation: none !important;
+  transform: none;
+}
+
+:root[data-performance="true"] .toon-sfx-pop,
+:root[data-performance="true"] .toon-wax-disc,
+:root[data-performance="true"] .toon-tv-burst-pulse {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toon-bar,
+  .toon-bar *,
+  .toon-flip-obj,
+  .toon-wax-disc,
+  .toon-wax-arm,
+  .toon-sfx-pop,
+  .toon-tv-badge,
+  .toon-cover-price,
+  .toon-title-star,
+  .toon-tv-burst-pulse,
+  [data-lw="shelf"],
+  .toon-queue-item,
+  [data-lw="stats-tile"],
+  [data-lw="plugin-store-card"] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  [data-lw="player-bar"] {
+    padding: 0 8px 6px !important;
+  }
+  .toon-prop-switch {
+    margin-left: 0;
+  }
+}
+
+/* ============================================================================
+   21. 2.1 — ONE-CARD HOME, CENTRED PLAY DECK, INK REEL LOADER,
+       NOW PLAYING LIKE BUTTON + EVEN SPACING
+   ========================================================================== */
+
+/* ---------- Player bar: the transport sits in the true window centre ---------- */
+.toon-bar {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 880px) minmax(0, 1fr) !important;
+}
+
+.toon-bar-left,
+.toon-bar-right {
+  min-width: 0;
+}
+
+@media (max-width: 1180px) {
+  .toon-bar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 50%) minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 860px) {
+  .toon-bar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 50%) minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .toon-bar {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+  }
+}
+
+/* ---------- Ink reel loader on the play bar while a track loads ---------- */
+.toon-bar.is-buffering::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 6px;
+  background-image: repeating-linear-gradient(90deg, var(--toon-ink) 0 11px, transparent 11px 25px);
+  opacity: 0.9;
+  pointer-events: none;
+  animation: toonFilmFeed 0.55s linear infinite;
+}
+
+.toon-bar.is-buffering .toon-tbtn--play svg {
+  visibility: hidden;
+}
+
+.toon-bar.is-buffering .toon-tbtn--play::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 2.5px dashed var(--toon-card-hi);
+  animation: toonReelSpin 0.8s linear infinite;
+}
+
+.toon-bar.is-buffering .toon-bar-title::after {
+  content: " · TUNING IN";
+  color: var(--toon-ink-soft);
+}
+
+.toon-bar.is-buffering .toon-scrub-fill {
+  background-image: repeating-linear-gradient(115deg, transparent 0 6px, var(--toon-wash-strong) 6px 12px);
+  animation: toonInkLoad 0.7s linear infinite;
+}
+
+/* The big hero play button shows the same reel while it loads */
+.is-buffering .toon-play-big .toon-play-ico {
+  position: relative;
+}
+
+.is-buffering .toon-play-big .toon-play-ico svg {
+  visibility: hidden;
+}
+
+.is-buffering .toon-play-big .toon-play-ico::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 2.5px dashed currentColor;
+  animation: toonReelSpin 0.8s linear infinite;
+}
+
+.is-buffering .toon-play-big [data-toon="playlabel"] {
+  font-size: 0;
+}
+
+.is-buffering .toon-play-big [data-toon="playlabel"]::after {
+  content: "TUNING IN";
+  font-size: 20px;
+  letter-spacing: 1.2px;
+}
+
+@keyframes toonFilmFeed {
+  from { background-position: 0 0; }
+  to { background-position: 25px 0; }
+}
+
+@keyframes toonReelSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes toonInkLoad {
+  to { background-position: 24px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toon-bar.is-buffering::after,
+  .toon-bar.is-buffering .toon-tbtn--play::after,
+  .toon-bar.is-buffering .toon-scrub-fill,
+  .is-buffering .toon-play-big .toon-play-ico::after {
+    animation: none !important;
+  }
+}
+
+/* ---------- Toon Stage (broadcast page): same card gaps, aligned columns ---------- */
+.toon-studio {
+  padding: 30px 38px 34px;
+}
+
+.toon-studio .toon-home-top {
+  margin-bottom: 18px;
+}
+
+.toon-studio-grid {
+  align-items: stretch;
+}
+
+.toon-studio-tvcard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.toon-studio-tvcard .toon-tv-wrap {
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.toon-studio-grid .toon-tv {
+  margin: 0;
+}
+
+.toon-studio .toon-panel-head {
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.toon-studio-foot {
+  margin-top: 18px;
+}
+
+/* ---------- Now Playing (news page): like button + even spacing ---------- */
+.toon-np-article {
+  --toon-np-head: 204px;
+}
+
+.toon-np-head {
+  top: 28px !important;
+  height: calc(var(--toon-np-head) - 44px) !important;
+}
+
+.toon-np-title {
+  margin-top: 10px !important;
+}
+
+.toon-np-deck {
+  margin-top: 6px !important;
+}
+
+.toon-np-byline {
+  padding: 8px 0 0 !important;
+}
+
+.toon-np-article > .lw-player-controls.right-\[20px\] {
+  top: 24px !important;
+}
+
+.toon-np-article > .lw-player-controls.left-\[20px\] {
+  top: 24px !important;
+}
+
+.toon-np-like {
+  pointer-events: auto;
+  position: absolute;
+  top: 0;
+  right: 118px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  margin: 0;
+  padding: 0 11px;
+  background: var(--toon-card-hi);
+  color: var(--toon-ink);
+  border: 2.5px solid var(--toon-ink);
+  border-radius: 11px 5px 12px 6px;
+  box-shadow: 3px 3px 0 var(--toon-shadow);
+  font-family: var(--toon-shout);
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform 150ms var(--toon-ease), box-shadow 150ms var(--toon-ease), background 150ms var(--toon-ease), color 150ms var(--toon-ease);
+}
+
+.toon-np-like svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+@media (hover: hover) {
+  .toon-np-like:hover:not(:disabled) {
+    transform: translate(-1px, -1px) rotate(-1.5deg);
+    box-shadow: 4px 4px 0 var(--toon-shadow);
+  }
+}
+
+.toon-np-like:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--toon-shadow);
+}
+
+.toon-np-like.is-liked {
+  background: var(--toon-ink);
+  color: var(--toon-card-hi);
+}
+
+.toon-np-like.is-liked svg {
+  fill: currentColor;
+}
+
+.toon-np-like:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Cover and lyric sheet share the same top line, 16px under the byline */
+.toon-np-article .lw-karaoke-scroll {
+  padding-top: 0 !important;
+}
+
+[data-lw="now-playing"] [data-lw="lyrics-view"],
+[data-lw="now-playing"] [data-lw="lyrics-line"] {
+  color: var(--toon-ink-soft) !important;
+}
+
+[data-lw="now-playing"] [data-lw="lyrics-line"][data-active="true"] {
+  color: var(--toon-ink) !important;
+}
+
+@media (max-width: 940px) {
+  .toon-np-article {
+    --toon-np-head: 190px;
+  }
+}
+
+@media (max-width: 560px) {
+  .toon-np-article {
+    --toon-np-head: 178px;
+  }
+}
+
+/* ============================================================================
+   22. 2.2 — STATS PAGE CONTRAST, LISTENING CLOCK, PAST YEAR, MASTHEAD KICKER
+   ========================================================================== */
+
+/* ---------- Stats page: strong ink for labels, links, icons and chips ---------- */
+[data-lw="stats-page"] {
+  --lw-text-primary: var(--toon-ink);
+  --lw-text-secondary: var(--toon-ink-soft);
+  --lw-text-tertiary: color-mix(in srgb, var(--toon-ink) 78%, var(--toon-card-hi));
+  --lw-accent: var(--toon-ink);
+  --lw-accent-ink: var(--toon-ink);
+  --lw-on-accent: var(--toon-card-hi);
+  --lw-accent-subtle: var(--toon-wash-strong);
+  color: var(--toon-ink) !important;
+}
+
+:root[data-lw-theme-variant="night-reel"] [data-lw="stats-page"] {
+  --lw-success: #8fe3b0;
+  --lw-warn: #f0cd72;
+  --lw-warning: #f0cd72;
+  --lw-danger: #ff9a8c;
+}
+
+/* Icon chips on tiles, cards and highlight cards get an ink frame */
+[data-lw="stats-page"] :is([data-lw="stats-card"], [data-lw="stats-tile"]) > div:first-child > span:first-child {
+  background: var(--toon-paper-deep) !important;
+  color: var(--toon-ink) !important;
+  border: 1.5px solid var(--toon-ink) !important;
+  border-radius: 8px 4px 9px 5px !important;
+}
+
+[data-lw="stats-page"] :is([data-lw="stats-card"], [data-lw="stats-tile"]) > div:first-child > span:first-child svg {
+  color: var(--toon-ink) !important;
+}
+
+[data-lw="stats-page"] .highlight > span:first-child {
+  border: 1.5px solid var(--toon-ink) !important;
+  color: var(--toon-ink) !important;
+}
+
+/* Range badges, rank changes and faint helper lines stay readable */
+[data-lw="stats-page"] .delta {
+  border: 1.5px solid var(--toon-line-soft) !important;
+  color: var(--toon-ink) !important;
+}
+
+[data-lw="stats-page"] :is(.delta, .rank-change) {
+  opacity: 1 !important;
+}
+
+[data-lw="stats-page"] :is(.opacity-30, .opacity-35, .opacity-45, .opacity-50, .opacity-60) {
+  opacity: 1 !important;
+}
+
+/* ---------- Masthead: Weekly Funnies label stays whole and readable ---------- */
+.toon-kicker {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  max-width: 100%;
+  padding: 5px 12px 4px;
+  border: 0 !important;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: visible;
+  transform: none;
+  box-shadow:
+    inset 0 0 0 2px var(--toon-ink),
+    2px 2px 0 var(--toon-shadow) !important;
+}
+
+.toon-cover-line {
+  overflow: visible;
+  row-gap: 8px;
+}
+
+/* ============================================================================
+   23. 2.3 — HAND-INKED CURSORS + CARTOON FILM-STRIP LOADER ON THE PLAY BAR
+   ========================================================================== */
+
+/* ---------- Cursors: arrow, pointing glove and ink I-beam, per paper stock ---------- */
+:root {
+  --toon-cur-default: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2732%27 height=%2732%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M4 3 L4 23 L9.5 18.2 L13.6 26.6 L17.2 24.9 L13.2 16.8 L20.4 16.4 Z%27 transform=%27translate%282.4 2.4%29%27 fill=%27%2317130f%27 stroke=%27%2317130f%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27/%3E%3Cpath d=%27M4 3 L4 23 L9.5 18.2 L13.6 26.6 L17.2 24.9 L13.2 16.8 L20.4 16.4 Z%27 fill=%27%23fbf6e8%27 stroke=%27%2317130f%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") 4 3, default;
+  --toon-cur-pointer: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2732%27 height=%2732%27 viewBox=%270 0 32 32%27%3E%3Cg fill=%27%2317130f%27 stroke=%27%2317130f%27 stroke-width=%275%27 stroke-linejoin=%27round%27 stroke-linecap=%27round%27%3E%3Crect x=%276.5%27 y=%272.5%27 width=%276%27 height=%2717%27 rx=%273%27/%3E%3Crect x=%276.5%27 y=%2712%27 width=%2715%27 height=%2713%27 rx=%275.5%27/%3E%3Ccircle cx=%2719.6%27 cy=%2715.2%27 r=%272.9%27/%3E%3Ccircle cx=%2720.7%27 cy=%2719.4%27 r=%272.9%27/%3E%3Ccircle cx=%2719.3%27 cy=%2723.3%27 r=%272.7%27/%3E%3Cellipse cx=%278%27 cy=%2721%27 rx=%273.4%27 ry=%274%27/%3E%3C/g%3E%3Cg fill=%27%23fbf6e8%27%3E%3Crect x=%276.5%27 y=%272.5%27 width=%276%27 height=%2717%27 rx=%273%27/%3E%3Crect x=%276.5%27 y=%2712%27 width=%2715%27 height=%2713%27 rx=%275.5%27/%3E%3Ccircle cx=%2719.6%27 cy=%2715.2%27 r=%272.9%27/%3E%3Ccircle cx=%2720.7%27 cy=%2719.4%27 r=%272.9%27/%3E%3Ccircle cx=%2719.3%27 cy=%2723.3%27 r=%272.7%27/%3E%3Cellipse cx=%278%27 cy=%2721%27 rx=%273.4%27 ry=%274%27/%3E%3C/g%3E%3Crect x=%276.5%27 y=%2724.5%27 width=%2715%27 height=%276%27 rx=%272.5%27 fill=%27%2317130f%27/%3E%3Cpath d=%27M10.5 27.5 H17.5%27 stroke=%27%23fbf6e8%27 stroke-width=%271.6%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") 9 2, pointer;
+  --toon-cur-text: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724%27 height=%2724%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M7 4 H17 M12 4 V20 M7 20 H17%27 stroke=%27%23fbf6e8%27 stroke-width=%276.5%27/%3E%3Cpath d=%27M7 4 H17 M12 4 V20 M7 20 H17%27 stroke=%27%2317130f%27 stroke-width=%273%27/%3E%3C/svg%3E") 12 12, text;
+}
+
+:root[data-lw-theme-variant="night-reel"] {
+  --toon-cur-default: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2732%27 height=%2732%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M4 3 L4 23 L9.5 18.2 L13.6 26.6 L17.2 24.9 L13.2 16.8 L20.4 16.4 Z%27 transform=%27translate%282.4 2.4%29%27 fill=%27%23000000%27 stroke=%27%23000000%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27/%3E%3Cpath d=%27M4 3 L4 23 L9.5 18.2 L13.6 26.6 L17.2 24.9 L13.2 16.8 L20.4 16.4 Z%27 fill=%27%23211e1a%27 stroke=%27%23f1ebdb%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") 4 3, default;
+  --toon-cur-pointer: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2732%27 height=%2732%27 viewBox=%270 0 32 32%27%3E%3Cg fill=%27%23f1ebdb%27 stroke=%27%23f1ebdb%27 stroke-width=%275%27 stroke-linejoin=%27round%27 stroke-linecap=%27round%27%3E%3Crect x=%276.5%27 y=%272.5%27 width=%276%27 height=%2717%27 rx=%273%27/%3E%3Crect x=%276.5%27 y=%2712%27 width=%2715%27 height=%2713%27 rx=%275.5%27/%3E%3Ccircle cx=%2719.6%27 cy=%2715.2%27 r=%272.9%27/%3E%3Ccircle cx=%2720.7%27 cy=%2719.4%27 r=%272.9%27/%3E%3Ccircle cx=%2719.3%27 cy=%2723.3%27 r=%272.7%27/%3E%3Cellipse cx=%278%27 cy=%2721%27 rx=%273.4%27 ry=%274%27/%3E%3C/g%3E%3Cg fill=%27%23211e1a%27%3E%3Crect x=%276.5%27 y=%272.5%27 width=%276%27 height=%2717%27 rx=%273%27/%3E%3Crect x=%276.5%27 y=%2712%27 width=%2715%27 height=%2713%27 rx=%275.5%27/%3E%3Ccircle cx=%2719.6%27 cy=%2715.2%27 r=%272.9%27/%3E%3Ccircle cx=%2720.7%27 cy=%2719.4%27 r=%272.9%27/%3E%3Ccircle cx=%2719.3%27 cy=%2723.3%27 r=%272.7%27/%3E%3Cellipse cx=%278%27 cy=%2721%27 rx=%273.4%27 ry=%274%27/%3E%3C/g%3E%3Crect x=%276.5%27 y=%2724.5%27 width=%2715%27 height=%276%27 rx=%272.5%27 fill=%27%23f1ebdb%27/%3E%3Cpath d=%27M10.5 27.5 H17.5%27 stroke=%27%23211e1a%27 stroke-width=%271.6%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") 9 2, pointer;
+  --toon-cur-text: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724%27 height=%2724%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M7 4 H17 M12 4 V20 M7 20 H17%27 stroke=%27%23080807%27 stroke-width=%276.5%27/%3E%3Cpath d=%27M7 4 H17 M12 4 V20 M7 20 H17%27 stroke=%27%23f1ebdb%27 stroke-width=%273%27/%3E%3C/svg%3E") 12 12, text;
+}
+
+/* Apply the cursors on desktop pointers only. Touch screens keep their native behaviour.
+   The "Ink cursors" switch in the Settings card and on Toon Stage sets data-toon-cursor="off"
+   and removes every custom cursor. The :where() wrappers keep the toggle out of specificity. */
+@media (hover: hover) and (pointer: fine) {
+  :where(html:not([data-toon-cursor="off"])) :where(body, body *, dialog, dialog *) {
+    cursor: var(--toon-cur-default) !important;
+  }
+
+  :where(html:not([data-toon-cursor="off"])) :is(
+    a,
+    a *,
+    button,
+    button *,
+    [role="button"],
+    [role="button"] *,
+    [role="tab"],
+    [role="tab"] *,
+    [role="radio"],
+    [role="radio"] *,
+    [role="option"],
+    [role="menuitem"],
+    [role="switch"],
+    [role="slider"],
+    summary,
+    select,
+    label[for],
+    .cursor-pointer,
+    .cursor-pointer *,
+    .cursor-grab,
+    .cursor-grabbing,
+    input[type="range"],
+    input[type="checkbox"],
+    input[type="radio"],
+    input[type="file"],
+    input[type="color"],
+    [data-lw="sidebar-item"],
+    .toon-scrub,
+    .toon-bar-puck
+  ) {
+    cursor: var(--toon-cur-pointer) !important;
+  }
+
+  :where(html:not([data-toon-cursor="off"])) :is(
+    input:not([type]),
+    input[type="text"],
+    input[type="search"],
+    input[type="password"],
+    input[type="email"],
+    input[type="url"],
+    input[type="number"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="time"],
+    textarea,
+    [contenteditable="true"]
+  ) {
+    cursor: var(--toon-cur-text) !important;
+  }
+
+  :where(html:not([data-toon-cursor="off"])) :is(
+    .cursor-default,
+    .cursor-default *,
+    button[disabled],
+    input[disabled],
+    select[disabled],
+    textarea[disabled],
+    [role="button"][disabled],
+    [aria-disabled="true"]
+  ) {
+    cursor: var(--toon-cur-default) !important;
+  }
+}
+
+/* ---------- Play bar loading cartoon: film strip, spinning reel, sweeping ink bar ---------- */
+.toon-bar.is-buffering::before {
+  top: 4px;
+  height: 10px;
+  opacity: 1;
+  border-radius: 3px;
+  background-color: var(--toon-ink);
+  background-image: radial-gradient(circle at 7px 50%, var(--toon-card-hi) 0 2.1px, transparent 2.6px);
+  background-size: 14px 100%;
+  background-repeat: repeat-x;
+  animation: toonFilmMarch 0.42s linear infinite;
+}
+
+.toon-bar.is-buffering::after {
+  content: none;
+  animation: none;
+}
+
+.toon-bar.is-buffering .toon-tbtn--play svg {
+  visibility: hidden;
+}
+
+.toon-bar.is-buffering .toon-tbtn--play::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, var(--toon-card-hi) 0 15deg, transparent 15deg 60deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 3.2px, #000 3.6px);
+  mask: radial-gradient(circle, transparent 0 3.2px, #000 3.6px);
+  pointer-events: none;
+  animation: toonReelSpin 0.85s linear infinite;
+}
+
+.is-buffering .toon-play-big .toon-play-ico::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, currentColor 0 15deg, transparent 15deg 60deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 3.5px, #000 3.9px);
+  mask: radial-gradient(circle, transparent 0 3.5px, #000 3.9px);
+  pointer-events: none;
+  animation: toonReelSpin 0.85s linear infinite;
+}
+
+.toon-bar.is-buffering .toon-scrub-fill {
+  background-image: none;
+  animation: none;
+}
+
+.toon-bar.is-buffering .toon-scrub::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 32%;
+  height: 9px;
+  transform: translateY(-50%);
+  border-radius: 6px 3px 7px 3px / 5px 6px 4px 6px;
+  background: repeating-linear-gradient(115deg, var(--toon-ink) 0 6px, transparent 6px 12px);
+  pointer-events: none;
+  will-change: transform;
+  animation: toonScrubSweep 1.05s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+.toon-bar.is-buffering .toon-bar-title::after {
+  content: " · TUNING IN";
+  color: var(--toon-ink);
+  letter-spacing: 0.6px;
+  animation: toonTuneBlink 0.9s ease-in-out infinite;
+}
+
+@keyframes toonFilmMarch {
+  from { background-position: 0 0; }
+  to { background-position: 14px 0; }
+}
+
+@keyframes toonScrubSweep {
+  from { transform: translateY(-50%) translateX(0); }
+  to { transform: translateY(-50%) translateX(212.5%); }
+}
+
+@keyframes toonTuneBlink {
+  50% { opacity: 0.35; }
+}
+
+:root[data-performance="true"] .toon-bar.is-buffering::before,
+:root[data-performance="true"] .toon-bar.is-buffering .toon-tbtn--play::after,
+:root[data-performance="true"] .toon-bar.is-buffering .toon-scrub::after,
+:root[data-performance="true"] .toon-bar.is-buffering .toon-bar-title::after,
+:root[data-performance="true"] .is-buffering .toon-play-big .toon-play-ico::after {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toon-bar.is-buffering::before,
+  .toon-bar.is-buffering .toon-tbtn--play::after,
+  .toon-bar.is-buffering .toon-scrub::after,
+  .toon-bar.is-buffering .toon-bar-title::after,
+  .is-buffering .toon-play-big .toon-play-ico::after {
+    animation: none !important;
+  }
+}
+
