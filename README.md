@@ -4,7 +4,7 @@ A hand-inked 90s Saturday-morning cartoon theme for LastWave.
 Black ink on paper, thick wobbly frames, hard offset shadows, film sprockets,
 a unique hand-drawn doodle wallpaper and a Toon-O-Vision set that plays your music.
 
-- **Version:** 2.6.5
+- **Version:** 2.6.6
 - **ID:** `saturday-toon`
 - **Type:** theme (apiVersion 1, minAppVersion 3.0.0)
 - **Paper stocks (variants):**

@@ -5973,11 +5973,11 @@ div:has(> [data-lw="sidebar"]) {
   animation: toonReelSpin 0.8s linear infinite;
 }
 
-.is-buffering .toon-play-big [data-toon="playlabel"] {
+.is-buffering .toon-play-big .toon-play-label {
   font-size: 0;
 }
 
-.is-buffering .toon-play-big [data-toon="playlabel"]::after {
+.is-buffering .toon-play-big .toon-play-label::after {
   content: "TUNING IN";
   font-size: 20px;
   letter-spacing: 1.2px;

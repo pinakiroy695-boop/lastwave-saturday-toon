@@ -1,5 +1,5 @@
 /* ============================================================================
-   SATURDAY TOON 2.6.5 — theme script for LastWave (apiVersion 1)
+   SATURDAY TOON 2.6.6 — theme script for LastWave (apiVersion 1)
    ----------------------------------------------------------------------------
    Runs as a function body: LastWave and pluginId are in scope.
    Builds: hand-drawn icon pack, film-strip player bar, Home stage (Toon-O-Vision
@@ -894,8 +894,8 @@ return (function () {
   function playBigMarkup() {
     return (
       '<button type="button" class="toon-play-big" data-toon="play" aria-label="Play" title="Play">' +
-      '<span class="toon-play-ico" data-toon="play-ico">' + ICONS.play + '</span>' +
-      '<span data-toon="playlabel">PLAY</span>' +
+      '<span class="toon-play-ico">' + ICONS.play + '</span>' +
+      '<span class="toon-play-label">PLAY</span>' +
       '</button>'
     );
   }
@@ -923,10 +923,10 @@ return (function () {
       antennaSvg() +
       '<span class="toon-tv-badge" aria-hidden="true">100%<small>CARTOON</small></span>' +
       '<button type="button" class="toon-tv-screen" data-toon="tv-play" aria-label="Play or pause" title="Play or pause">' +
-      '<img class="toon-tv-art toon-art" data-toon="tv-art" alt="" draggable="false">' +
+      '<img class="toon-tv-art toon-art" alt="" draggable="false">' +
       '<span class="toon-tv-scan"></span>' +
       '<span class="toon-tv-off"><span class="toon-test-card" aria-hidden="true"></span><span class="toon-tv-off-ico">' + ICONS.play + '</span><span class="toon-tv-off-label">PLEASE STAND BY</span><small class="toon-tv-off-sub">TAP THE SCREEN TO TUNE IN</small></span>' +
-      '<span class="toon-leader" data-toon="leader" aria-hidden="true"><span class="toon-leader-ring"></span><span class="toon-leader-num" data-toon="leader-num">3</span></span>' +
+      '<span class="toon-leader" aria-hidden="true"><span class="toon-leader-ring"></span><span class="toon-leader-num">3</span></span>' +
       '<span class="toon-tv-osd">CH 03</span>' +
       '<span class="toon-tv-onair"><span class="toon-onair-dot"></span>ON AIR</span>' +
       '<span class="toon-tv-hint">' + ICONS.play + ' PLAY / PAUSE</span>' +
@@ -1274,12 +1274,12 @@ return (function () {
           b.innerHTML = playingNow ? ICONS.pause : ICONS.play;
         }
       } else {
-        var host = b.querySelector('[data-toon="play-ico"]');
+        var host = b.querySelector('.toon-play-ico');
         if (host && host.getAttribute('data-icon-state') !== icon) {
           host.setAttribute('data-icon-state', icon);
           host.innerHTML = playingNow ? ICONS.pause : ICONS.play;
         }
-        var lbl = b.querySelector('[data-toon="playlabel"]');
+        var lbl = b.querySelector('.toon-play-label');
         if (lbl) setText(lbl, playingNow ? 'PAUSE' : 'PLAY');
       }
     }
@@ -1346,8 +1346,8 @@ return (function () {
   /* 90s broadcast cue: a quick film-leader countdown (3-2-1) on track change. */
   function playLeader(tv) {
     if (!tv || reducedMotion() || perfMode() || !prefs.wiggle) return;
-    var leader = tv.querySelector('[data-toon="leader"]');
-    var num = tv.querySelector('[data-toon="leader-num"]');
+    var leader = tv.querySelector('.toon-leader');
+    var num = tv.querySelector('.toon-leader-num');
     if (!leader) return;
     leader.classList.remove('is-on');
     void leader.offsetWidth;
@@ -1573,7 +1573,7 @@ return (function () {
   function syncMediaRoot(rootEl, t, withFlicker) {
     if (!rootEl) return;
     var tv = rootEl.querySelector('[data-toon="tv"]');
-    var img = rootEl.querySelector('[data-toon="tv-art"]');
+    var img = rootEl.querySelector('.toon-tv-art');
     var flipImg = rootEl.querySelector('[data-toon="flip-art"]');
     var waxImg = rootEl.querySelector('[data-toon="wax-art"]');
     var url = t ? (t.artworkUrl || '') : '';
@@ -1874,9 +1874,9 @@ return (function () {
     return (
       '<button type="button" class="toon-mini-art" data-toon="mini-expand" aria-label="Expand to window" title="Expand to window">' +
       '<span class="toon-mini-art-screen">' +
-      '<img class="toon-mini-art-img toon-art" data-toon="mini-art" alt="" draggable="false" hidden>' +
+      '<img class="toon-mini-art-img toon-art" alt="" draggable="false" hidden>' +
       '<span class="toon-mini-art-scan"></span>' +
-      '<span class="toon-mini-art-ico" data-toon="mini-ico">' + TOON_TV + '</span>' +
+      '<span class="toon-mini-art-ico">' + TOON_TV + '</span>' +
       '</span>' +
       '</button>' +
       '<div class="toon-mini-main" data-tauri-drag-region>' +
@@ -2501,6 +2501,14 @@ return (function () {
       for (var i = 0; i < els.length; i++) {
         var el = els[i];
         if (el.dataset && el.dataset.toonBound === '1') continue;
+        /* Skip elements nested inside another actionable element so clicks bubble to the parent button. */
+        var parent = el.parentElement;
+        var nested = false;
+        while (parent && parent !== rootEl) {
+          if (parent.hasAttribute && (parent.hasAttribute('data-toon') || parent.hasAttribute('data-toon-nav'))) { nested = true; break; }
+          parent = parent.parentElement;
+        }
+        if (nested) continue;
         if (el.dataset) el.dataset.toonBound = '1';
         el.addEventListener('click', function (e) {
           try { e.stopPropagation(); } catch (_) {}
@@ -2580,8 +2588,8 @@ return (function () {
       '<div class="toon-bar-left">' +
       '<button type="button" class="toon-bar-puck" data-toon-nav="/now-playing" aria-label="Open Now Playing" title="Open Now Playing">' +
       reelSvg() +
-      '<img class="toon-bar-art toon-art" data-toon="bar-art" alt="" draggable="false" hidden>' +
-      '<span class="toon-bar-puck-ico" data-toon="bar-puck-ico">' + ICONS.album + '</span>' +
+      '<img class="toon-bar-art toon-art" alt="" draggable="false" hidden>' +
+      '<span class="toon-bar-puck-ico">' + ICONS.album + '</span>' +
       '</button>' +
       '<div class="toon-bar-meta">' +
       '<button type="button" class="toon-bar-title" data-toon-nav="/now-playing" title="Open Now Playing">Not Playing</button>' +
@@ -3053,8 +3061,8 @@ return (function () {
       r.setAttribute('data-bar-track', k);
       setText(r.querySelector('.toon-bar-title'), t ? t.title || 'Untitled' : 'Not Playing');
       setText(r.querySelector('.toon-bar-artist'), t ? artistLine(t) : 'Saturday Toon');
-      var art = r.querySelector('[data-toon="bar-art"]');
-      var ico = r.querySelector('[data-toon="bar-puck-ico"]');
+      var art = r.querySelector('.toon-bar-art');
+      var ico = r.querySelector('.toon-bar-puck-ico');
       var url = t ? t.artworkUrl || '' : '';
       if (art) {
         if (url) {
@@ -3149,8 +3157,8 @@ return (function () {
       if (!r) return;
       setText(r.querySelector('[data-toon="title"]'), t ? t.title || 'Untitled' : 'No track playing');
       setText(r.querySelector('[data-toon="artist"]'), t ? artistLine(t) : 'Saturday Toon');
-      var art = r.querySelector('[data-toon="mini-art"]');
-      var ico = r.querySelector('[data-toon="mini-ico"]');
+      var art = r.querySelector('.toon-mini-art-img');
+      var ico = r.querySelector('.toon-mini-art-ico');
       var url = t ? t.artworkUrl || '' : '';
       if (art) {
         if (url) {
