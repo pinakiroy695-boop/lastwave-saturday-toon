@@ -4,7 +4,7 @@
    Runs as a function body: LastWave and pluginId are in scope.
    Builds: hand-drawn icon pack, film-strip player bar, Home stage (Toon-O-Vision
    TV card), Toon Stage page (/app/saturday-toon),
-   Pocket-TV mini player, settings card, and the ink spectrum drawing engine.
+   Pocket-TV mini player, Toon Stage picture settings, and the ink spectrum drawing engine.
    ========================================================================== */
 return (function () {
   'use strict';
@@ -357,6 +357,15 @@ return (function () {
     );
   }
 
+  /* Solid silhouette glyphs: fill="currentColor" lets the app render them as a colour mask. */
+  function svgSolid(inner) {
+    return (
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">' +
+      inner +
+      '</svg>'
+    );
+  }
+
   var SPK =
     '<path d="M4.2 9.7h3.2l4.3-3.6c.4-.3.9 0 .9.5v11c0 .5-.5.8-.9.5l-4.3-3.6H4.2c-.4 0-.7-.3-.7-.7v-3.2c0-.4.3-.7.7-.7Z"/>';
 
@@ -390,8 +399,8 @@ return (function () {
         '<path d="M14.8 9.6c1.6 1.3 1.6 3.5 0 4.8"/><path d="M17.2 7.4c2.8 2.4 2.8 6.8 0 9.2"/><path d="M19.4 5.5c3.9 3.7 3.9 9.3 0 13"/>'
     ),
     volumeMute: svgWrap(SPK + '<path d="m15.4 9.6 4.8 4.9M20.2 9.6l-4.8 4.9"/>'),
-    home: svgWrap(
-      '<path d="M4 11.4 12 4.4l8 7"/><path d="M6.2 9.8v9.2c0 .5.4.9.9.9h9.8c.5 0 .9-.4.9-.9V9.8"/><path d="M10 20v-5.1h4V20"/>'
+    home: svgSolid(
+      '<path d="M12 2.9c.3 0 .6.1.9.3l8.5 7.1c.7.6.3 1.7-.6 1.7h-1.5v7.1c0 .9-.7 1.6-1.6 1.6h-3.3c-.5 0-.9-.4-.9-.9v-4.4c0-.5-.4-.9-.9-.9h-1.2c-.5 0-.9.4-.9.9v4.4c0 .5-.4.9-.9.9H6.3c-.9 0-1.6-.7-1.6-1.6V12H3.2c-.9 0-1.3-1.1-.6-1.7l8.5-7.1c.3-.2.6-.3.9-.3Z"/>'
     ),
     search: svgWrap('<circle cx="10.8" cy="10.6" r="6.1"/><path d="m15.5 15.4 4.6 4.7"/>'),
     library: svgWrap(
@@ -400,8 +409,8 @@ return (function () {
     stats: svgWrap(
       '<path d="M4.5 19.7h15"/><path d="M7.3 16.9v-4.7"/><path d="M12 16.9V7.1"/><path d="M16.7 16.9V9.9"/>'
     ),
-    settings: svgWrap(
-      '<circle cx="12" cy="12" r="3.3"/><path d="M12 3.6v2.6M12 17.8v2.6M3.6 12h2.6M17.8 12h2.6M6.1 6.1l1.8 1.8M16.1 16.1l1.8 1.8M17.9 6.1l-1.8 1.8M7.9 16.1l-1.8 1.8"/>'
+    settings: svgSolid(
+      '<path fill-rule="evenodd" clip-rule="evenodd" d="M10.62 1.69h2.76l.43 3.03 2.05.85 2.46-1.83 1.94 1.94-1.83 2.46.85 2.05 3.03.43v2.76l-3.03.43-.85 2.05 1.83 2.46-1.94 1.94-2.46-1.83-2.05.85-.43 3.03h-2.76l-.43-3.03-2.05-.85-2.46 1.83-1.94-1.94 1.83-2.46-.85-2.05-3.03-.43v-2.76l3.03-.43.85-2.05-1.83-2.46 1.94-1.94 2.46 1.83 2.05-.85.43-3.03ZM12 8.7a3.3 3.3 0 1 1 0 6.6 3.3 3.3 0 0 1 0-6.6Z"/>'
     ),
     miniPlayer: svgWrap(
       '<rect x="3.6" y="5.2" width="16.8" height="13.6" rx="2.4"/><rect x="11.2" y="11.2" width="7.2" height="5.4" rx="1.3"/>'
@@ -1218,11 +1227,10 @@ return (function () {
   var homeScrub = null;
   var studio = { root: null, scrub: null };
   var mini = { root: null, scrub: null, queued: false };
-  var settingsEl = null;
 
   function toggleStudioSettings(open) {
     if (!studio.root) return;
-    var panel = studio.root.querySelector('[data-toon="studio-settings-panel"]');
+    var panel = studio.root.querySelector('.toon-studio-settings-panel');
     var backdrop = studio.root.querySelector('[data-toon="studio-settings-backdrop"]');
     if (!panel) return;
     var shouldOpen = (open === undefined) ? !panel.classList.contains('is-open') : !!open;
@@ -1245,7 +1253,7 @@ return (function () {
 
   function hideSettingsOnOutsideClick(e) {
     var backdrop = document.querySelector('[data-toon="studio-settings-backdrop"]');
-    var panel = document.querySelector('[data-toon="studio-settings-panel"]');
+    var panel = document.querySelector('.toon-studio-settings-panel');
     if (!backdrop || !panel) return;
     if (e.target === backdrop) {
       toggleStudioSettings(false);
@@ -2801,10 +2809,10 @@ return (function () {
       '</div>' +
       '</div>' +
       '<div class="toon-studio-settings-backdrop" data-toon="studio-settings-backdrop"></div>' +
-      '<aside class="toon-studio-settings-panel" data-toon="studio-settings-panel" aria-hidden="true">' +
+      '<aside class="toon-studio-settings-panel" aria-hidden="true">' +
       '<div class="toon-studio-settings-head">' +
       '<h2 class="toon-panel-title">' + ICONS.settings + ' PICTURE SETTINGS</h2>' +
-      '<button type="button" class="toon-round-btn" data-toon="studio-settings-close" aria-label="Close settings" title="Close settings">' + ICONS.close + '</button>' +
+      '<button type="button" class="toon-round-btn" data-toon="studio-settings-close" aria-label="Close settings" title="Close settings">' + ICON_CLOSE + '</button>' +
       '</div>' +
       '<div class="toon-switch-list">' +
       switchRow('wiggle', 'Line boil', 'Wobbly lines and floating doodles') +
@@ -2984,58 +2992,6 @@ return (function () {
       created = true;
     }
     fillNowPlaying(box, !!(created || forceFill));
-  }
-
-  /* --------------------------------------------------------------------------
-     Component: settings card (injected into [data-lw="settings-page"])
-     -------------------------------------------------------------------------- */
-  function buildSettingsCard() {
-    return htmlEl(
-      '<section class="toon-settings-card" aria-label="Saturday Toon options">' +
-      '<div class="toon-settings-intro">' +
-      '<h2 class="toon-settings-title">' + TOON_TV + ' SATURDAY TOON</h2>' +
-      '<p class="toon-settings-note">Paper stock, line boil, film grain, doodle wallpaper, ink cursors and ink-only artwork. Pick another paper stock from the Store theme variants.</p>' +
-      '<div class="toon-settings-actions">' +
-      '<button type="button" class="toon-btn toon-btn--ink" data-toon-nav="/app/saturday-toon">' + TOON_TV + ' Open Toon Stage</button>' +
-      '<button type="button" class="toon-btn" data-toon-nav="/home">' + ICONS.home + ' Toon Home</button>' +
-      '</div>' +
-      '</div>' +
-      '<div class="toon-switch-list">' +
-      switchRow('wiggle', 'Line boil', 'Wobbly lines and floating doodles') +
-      switchRow('grain', 'Film grain', 'Moving paper noise') +
-      switchRow('wall', 'Doodle wallpaper', 'Hand-inked cartoon doodles behind the app') +
-      switchRow('cursor', 'Ink cursors', 'Hand-drawn arrow, pointing glove and ink text cursor') +
-      switchRow('inkArt', 'Ink-only artwork', 'Show covers in black and white') +
-      '</div>' +
-      '</section>'
-    );
-  }
-
-  function ensureSettingsCard() {
-    if (disposed) return;
-    var page = document.querySelector('[data-lw="settings-page"]');
-    if (!page) return;
-    if (settingsEl && settingsEl.parentNode === page) return;
-
-    if (!settingsEl) {
-      settingsEl = buildSettingsCard();
-      wireActions(settingsEl);
-      bindActionsDirect(settingsEl);
-    }
-    if (settingsEl.parentNode) settingsEl.parentNode.removeChild(settingsEl);
-
-    var anchor = page.firstElementChild || null;
-    var kids = page.children;
-    for (var i = 0; i < kids.length && i < 4; i++) {
-      var k = kids[i];
-      if (k === settingsEl) continue;
-      if (k.matches && (k.matches('header, .page-head') || /^H[12]$/.test(k.tagName))) {
-        anchor = k.nextElementSibling;
-        break;
-      }
-    }
-    page.insertBefore(settingsEl, anchor);
-    applyPrefs();
   }
 
   /* --------------------------------------------------------------------------
@@ -3265,7 +3221,7 @@ return (function () {
     }
     var ctl = t.closest('button, [role="button"], a');
     if (!ctl) return;
-    if (ctl.closest('.toon-home, .toon-studio, .toon-bar, .toon-mini, .toon-settings-card')) return;
+    if (ctl.closest('.toon-home, .toon-studio, .toon-bar, .toon-mini')) return;
     var label = ((ctl.getAttribute('aria-label') || '') + ' ' + (ctl.getAttribute('title') || '')).toLowerCase().trim();
     if (!label) label = (ctl.textContent || '').toLowerCase().trim().slice(0, 48);
     if (!label) return;
@@ -3403,7 +3359,6 @@ return (function () {
         refreshVolume();
       }
       ensureHomeStage();
-      ensureSettingsCard();
       ensureNowPlaying();
       if (ticks % 2 === 0) syncMiniPresence();
     } catch (_) {}
@@ -3438,7 +3393,6 @@ return (function () {
 
   var shellScanRaf = 0;
   function bootObservers() {
-    ensureNavWheel();
     /* App route DOM changes: coalesce via rAF so Svelte renders and karaoke ticks never spin */
     try {
       var target = document.querySelector('[data-lw="main-stage"]') || document.body;
@@ -3448,9 +3402,7 @@ return (function () {
           shellScanRaf = 0;
           if (disposed || scrolling) return;
           ensureHomeStage();
-          ensureSettingsCard();
           ensureNowPlaying(false);
-          ensureNavWheel();
           refreshPanels();
         });
       });
@@ -3552,7 +3504,6 @@ return (function () {
     applyPrefs();
     ensureWallpaper(true);
     ensureHomeStage();
-    ensureSettingsCard();
     ensureNowPlaying();
     refreshTrack(currentTrack);
     refreshState();
@@ -3677,10 +3628,6 @@ return (function () {
     } catch (_) {}
     homeStage = null;
     homeScrub = null;
-    try {
-      if (settingsEl && settingsEl.parentNode) settingsEl.parentNode.removeChild(settingsEl);
-    } catch (_) {}
-    settingsEl = null;
     bar.root = null;
     bar.scrub = null;
     studio.root = null;

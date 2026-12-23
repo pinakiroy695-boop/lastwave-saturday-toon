@@ -245,17 +245,17 @@ body.toon-scrolling *::after {
 /* App shell: the baked doodle wallpaper tile (theme.js sets --toon-wall per paper
    stock). Without the tile (wallpaper off or Performance Mode) it stays plain paper. */
 [data-lw="app-shell"] {
+  position: relative;
+  isolation: isolate;
   background-color: var(--toon-paper) !important;
   background-image: var(--toon-wall, none) !important;
   background-size: var(--toon-wall-size, 512px) var(--toon-wall-size, 512px) !important;
   background-repeat: repeat !important;
   background-attachment: scroll !important;
-  contain: layout style;
 }
 
 [data-lw="main-stage"] {
   background: transparent !important;
-  contain: layout style;
 }
 
 /* Shared hand-inked panel frame */
@@ -332,12 +332,15 @@ body.toon-scrolling *::after {
   box-shadow: none !important;
 }
 
-[data-lw="sidebar-item"] {
+[data-lw="sidebar-item"],
+[data-lw="sidebar"] .rail-item {
+  background: var(--toon-card-hi) !important;
   color: var(--toon-ink-soft) !important;
   font-family: var(--toon-hand) !important;
   font-size: 16.5px !important;
-  border: 2px solid transparent !important;
-  border-radius: var(--toon-wobble-frame-sm) !important;
+  border: 2.5px solid var(--toon-ink) !important;
+  border-radius: var(--toon-wobble-pill) !important;
+  box-shadow: 2.5px 2.5px 0 var(--toon-shadow) !important;
   transition: background 150ms var(--toon-ease), color 150ms var(--toon-ease), transform 150ms var(--toon-ease);
 }
 
@@ -442,7 +445,7 @@ body.toon-scrolling *::after {
   }
 }
 
-/* Ink-only artwork is opt-in (Settings card, Toon Stage). Off by default. */
+/* Ink-only artwork is opt-in (Toon Stage picture settings). Off by default. */
 :root[data-toon-inkart="on"] [data-lw="artwork"] img,
 :root[data-toon-inkart="on"] [data-lw="artwork"] canvas {
   filter: grayscale(1) contrast(1.08) !important;
@@ -511,11 +514,10 @@ body.toon-scrolling *::after {
 
 /* ---------- Now Playing (restyled, never replaced: synced lyrics stay) ---------- */
 [data-lw="now-playing"] {
-  background-color: var(--toon-paper) !important;
-  background-image: var(--toon-wall, none) !important;
-  background-size: var(--toon-wall-size, 512px) var(--toon-wall-size, 512px) !important;
-  background-attachment: local !important;
-  color: var(--toon-ink) !important;
+  /* Let the app shell's paper and the player's own ambient stage show through.
+     An opaque fill here paints a solid bar in any padding gap. */
+  background: transparent !important;
+  color: var(--toon-screen-ink) !important;
 }
 
 [data-lw="now-playing"] .now-title,
@@ -1063,8 +1065,7 @@ body.toon-mini-custom [data-lw="mini-player"] > * {
 .toon-studio :focus-visible,
 .toon-bar :focus-visible,
 .toon-mini :focus-visible,
-.toon-panel :focus-visible,
-.toon-settings-card :focus-visible {
+.toon-panel :focus-visible {
   outline: 3px solid var(--toon-ink);
   outline-offset: 2px;
 }
@@ -2580,7 +2581,7 @@ body.toon-is-playing .toon-blip {
 /* Settings side panel on Toon Stage */
 .toon-studio-settings-backdrop {
   position: fixed;
-  inset: 0;
+  inset: var(--lw-titlebar-h, 40px) 0 0 0;
   z-index: 9989;
   background: rgba(0, 0, 0, 0.45);
   opacity: 0;
@@ -2595,32 +2596,51 @@ body.toon-is-playing .toon-blip {
 
 .toon-studio-settings-panel {
   position: fixed;
-  top: 0;
+  top: var(--lw-titlebar-h, 40px);
   right: 0;
+  box-sizing: border-box;
   width: min(360px, 90vw);
-  height: 100vh;
+  height: calc(100vh - var(--lw-titlebar-h, 40px));
+  height: calc(100dvh - var(--lw-titlebar-h, 40px));
+  max-height: calc(100vh - var(--lw-titlebar-h, 40px));
   z-index: 9990;
   background: var(--toon-card-hi);
   border-left: 3px solid var(--toon-ink);
   box-shadow: -6px 0 0 var(--toon-shadow);
-  padding: 20px 18px;
+  padding: 0 18px 28px;
   transform: translateX(100%);
-  transition: transform 240ms var(--toon-ease);
+  visibility: hidden;
+  transition: transform 240ms var(--toon-ease), visibility 0s linear 240ms;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .toon-studio-settings-panel.is-open {
   transform: translateX(0);
+  visibility: visible;
+  transition: transform 240ms var(--toon-ease), visibility 0s;
 }
 
 .toon-studio-settings-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 14px;
-  padding-bottom: 10px;
+  padding: 20px 0 10px;
+  background: var(--toon-card-hi);
   border-bottom: 2px solid var(--toon-ink);
+}
+
+.toon-studio-settings-head .toon-panel-title {
+  min-width: 0;
+}
+
+.toon-studio-settings-head .toon-round-btn {
+  flex: none;
 }
 
 .toon-studio-settings-panel .toon-switch-list {
@@ -2710,64 +2730,6 @@ body.toon-is-playing .toon-blip {
   text-transform: uppercase;
   color: var(--toon-ink-faint);
   line-height: 1.7;
-}
-
-/* ============================================================================
-   11. SETTINGS CARD (injected into [data-lw="settings-page"])
-   ========================================================================== */
-
-.toon-settings-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 14px 22px;
-  align-items: center;
-  margin: 0 0 20px;
-  padding: 16px 18px;
-  background: var(--toon-card-hi);
-  border: 3px solid var(--toon-ink);
-  border-radius: var(--toon-wobble-frame);
-  box-shadow: 5px 5px 0 var(--toon-shadow);
-  color: var(--toon-ink);
-  font-family: var(--toon-hand);
-}
-
-.toon-settings-intro {
-  min-width: 0;
-}
-
-.toon-settings-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 4px;
-  font-family: var(--toon-display);
-  font-size: 21px;
-  font-weight: 400;
-  letter-spacing: 0.7px;
-  color: var(--toon-ink);
-}
-
-.toon-settings-title svg {
-  width: 21px;
-  height: 21px;
-}
-
-.toon-settings-note {
-  margin: 0 0 10px;
-  font-size: 16px;
-  line-height: 1.25;
-  color: var(--toon-ink-soft);
-}
-
-.toon-settings-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.toon-settings-card .toon-switch-list {
-  padding-left: 16px;
-  border-left: 2px dashed var(--toon-line-subtle);
 }
 
 /* ============================================================================
@@ -3240,16 +3202,6 @@ body.toon-is-playing .toon-blip {
     max-width: 460px;
   }
 
-  .toon-settings-card {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .toon-settings-card .toon-switch-list {
-    padding-left: 0;
-    padding-top: 10px;
-    border-left: 0;
-    border-top: 2px dashed var(--toon-line-subtle);
-  }
 }
 
 @media (max-width: 860px) {
@@ -3365,7 +3317,6 @@ body.toon-is-playing .toon-blip {
 :root[data-performance="true"] .toon-bar *,
 :root[data-performance="true"] .toon-mini *,
 :root[data-performance="true"] .toon-panel *,
-:root[data-performance="true"] .toon-settings-card *,
 :root[data-performance="true"] [data-lw="now-playing"] .toon-np-onair i {
   animation: none !important;
   transition: none !important;
@@ -3375,7 +3326,7 @@ body.toon-is-playing .toon-blip {
   display: none;
 }
 
-:root[data-performance="true"] :is(.toon-hero, .toon-panel, .toon-tv, .toon-settings-card) {
+:root[data-performance="true"] :is(.toon-hero, .toon-panel, .toon-tv) {
   box-shadow: 2px 2px 0 var(--toon-shadow) !important;
 }
 
@@ -3387,7 +3338,6 @@ body.toon-is-playing .toon-blip {
   .toon-bar *,
   .toon-mini *,
   .toon-panel *,
-  .toon-settings-card *,
   [data-lw="now-playing"] *,
   [data-lw="lyrics-line"] {
     animation: none !important;
@@ -4726,16 +4676,24 @@ body.toon-is-playing .toon-np-onair i {
   --toon-nav-h: 50px;
 }
 
-/* Stack the rail over the page instead of beside it */
+/* Stack the rail over the page instead of beside it. The app shell is a
+   flex row, so it must become a column for the title bar, stage and
+   player bar to stack as before. */
 div:has(> [data-lw="sidebar"]) {
   flex-direction: column !important;
 }
 
-/* The strip hugs its tabs and sits in the window centre */
+/* The strip hugs its tabs and floats at the top centre. It is fixed to the
+   viewport so it stays put while the page scrolls. The bar itself is
+   transparent: the page colour shows through and each tab carries its
+   own paper chip. */
 [data-lw="sidebar"],
 [data-lw="sidebar"].rail {
-  position: absolute !important;
-  inset: 8px auto auto 50% !important;
+  position: fixed !important;
+  top: calc(var(--lw-titlebar-h, 40px) + 8px) !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
   transform: translateX(-50%) !important;
   flex: none !important;
   width: max-content !important;
@@ -4743,26 +4701,36 @@ div:has(> [data-lw="sidebar"]) {
   max-width: calc(100% - 28px) !important;
   height: var(--toon-nav-h) !important;
   margin: 0 !important;
-  padding: 0 8px !important;
-  background: var(--toon-card-hi) !important;
-  border: 3px solid var(--toon-ink) !important;
-  border-radius: 16px 7px 18px 8px / 9px 18px 8px 16px !important;
-  box-shadow: 4px 4px 0 var(--toon-shadow) !important;
+  padding: 0 4px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  overflow: hidden !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scrollbar-width: none !important;
   z-index: 15 !important;
+}
+
+[data-lw="sidebar"]::-webkit-scrollbar {
+  display: none !important;
 }
 
 /* Room at the top of each page so nothing hides under the strip. Where the
    page scrolls in a known scroller, the room goes inside it. */
 :root:not(.toon-np-immersive) :is(
   [data-lw="main-stage"] > .lw-scroll,
+  [data-lw="main-stage"] > div:has(> .lw-scroll) > .lw-scroll,
   [data-lw="main-stage"] > * > .stage-scroll,
-  [data-lw="main-stage"] > :not(.lw-scroll, .absolute, :has(> .stage-scroll)),
+  [data-lw="main-stage"] > div:has(.library-page),
+  [data-lw="settings-page"],
+  [data-lw="main-stage"] > :not(.lw-scroll, .absolute, :has(> .stage-scroll, > .lw-scroll)),
   [data-lw="now-playing"]
 ) {
   padding-top: calc(var(--toon-nav-h) + 24px) !important;
+  scroll-padding-top: calc(var(--toon-nav-h) + 34px);
 }
 
 [data-lw="sidebar"] .rail-nav,
@@ -4919,6 +4887,7 @@ div:has(> [data-lw="sidebar"]) {
 
 /* ---------- Floating Ink-Deck Player Dock (Dusk floating dock x Cartoon Film Deck) ---------- */
 [data-lw="player-bar"] {
+  z-index: 20 !important;
   background: transparent !important;
   border-top: 0 !important;
   box-shadow: none !important;
@@ -5003,6 +4972,44 @@ div:has(> [data-lw="sidebar"]) {
 
 [data-lw="sidebar-item"][data-active="true"] {
   animation: toonNavPop 320ms var(--toon-spring);
+}
+
+/* Home shelf, song and playlist cards: ease the hover play badge and bottom
+   black scrim in from the blank card instead of snapping them on. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-performance="true"]) :is([data-lw="home-page"], [data-lw="shelf"], [data-lw="main-stage"] .card-grid, [data-lw="main-stage"] .result-grid) .group .absolute.inset-0:is([class*="from-transparent"], [class*="bg-black"]) {
+    transition: opacity 320ms var(--toon-ease) !important;
+  }
+
+  :root:not([data-performance="true"]) :is([data-lw="home-page"], [data-lw="shelf"], [data-lw="main-stage"] .card-grid, [data-lw="main-stage"] .result-grid) .group .absolute.inset-0.opacity-0 > * {
+    transform: translateY(6px) scale(0.82);
+    transition: transform 360ms var(--toon-spring) !important;
+  }
+
+  :root:not([data-performance="true"]) :is([data-lw="home-page"], [data-lw="shelf"], [data-lw="main-stage"] .card-grid, [data-lw="main-stage"] .result-grid) .group:is(:hover, :focus-visible, :focus-within) .absolute.inset-0.opacity-0 > * {
+    transform: translateY(0) scale(1);
+  }
+
+  /* Playlist cards (Playlists page): smooth lift and cover zoom. */
+  :root:not([data-performance="true"]) [data-lw="main-stage"] .playlist-card {
+    transition: transform 220ms var(--toon-spring), background-color 220ms var(--toon-ease) !important;
+  }
+
+  :root:not([data-performance="true"]) [data-lw="main-stage"] .playlist-card .playlist-cover :is(img, canvas) {
+    transition: transform 280ms var(--toon-ease) !important;
+  }
+
+  @media (hover: hover) {
+    :root:not([data-performance="true"]) [data-lw="main-stage"] .playlist-card:hover,
+    :root:not([data-performance="true"]) [data-lw="main-stage"] .playlist-card:focus-visible {
+      transform: translateY(-3px);
+    }
+
+    :root:not([data-performance="true"]) [data-lw="main-stage"] .playlist-card:hover .playlist-cover :is(img, canvas),
+    :root:not([data-performance="true"]) [data-lw="main-stage"] .playlist-card:focus-visible .playlist-cover :is(img, canvas) {
+      transform: scale(1.05);
+    }
+  }
 }
 
 /* Shelf Cards & Library Grids: subtle hover lift + rotated corner star sticker pop */
@@ -6252,7 +6259,7 @@ div:has(> [data-lw="sidebar"]) {
 }
 
 /* Apply the cursors on desktop pointers only. Touch screens keep their native behaviour.
-   The "Ink cursors" switch in the Settings card and on Toon Stage sets data-toon-cursor="off"
+   The "Ink cursors" switch in Toon Stage picture settings sets data-toon-cursor="off"
    and removes every custom cursor. The :where() wrappers keep the toggle out of specificity. */
 @media (hover: hover) and (pointer: fine) {
   :where(html:not([data-toon-cursor="off"])) :where(body, body *, dialog, dialog *) {

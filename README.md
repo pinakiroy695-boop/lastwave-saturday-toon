@@ -4,7 +4,7 @@ A hand-inked 90s Saturday-morning cartoon theme for LastWave.
 Black ink on paper, thick wobbly frames, hard offset shadows, film sprockets,
 a unique hand-drawn doodle wallpaper and a Toon-O-Vision set that plays your music.
 
-- **Version:** 2.6.6
+- **Version:** 2.6.7
 - **ID:** `saturday-toon`
 - **Type:** theme (apiVersion 1, minAppVersion 3.0.0)
 - **Paper stocks (variants):**
@@ -81,7 +81,7 @@ A custom app page, also added to the sidebar as **Toon Stage**:
 - Broadcast ticker, big-screen TV with test card, flicker and film-leader countdown.
 - Now Showing panel, film-strip scrubber, transport, like, shuffle and repeat.
 - Stage EQ with 48 bands, BARS/WAVE styles and meters.
-- Picture Settings: switches for Line boil, Film grain, Doodle wallpaper and Ink-only artwork.
+- Picture Settings: switches for Line boil, Film grain, Doodle wallpaper, Ink cursors and Ink-only artwork.
 - The full queue in a wide grid with coloured thumbnails.
 - All cards share one 18 px gap and line up at the bottom.
 
@@ -96,17 +96,12 @@ Window buttons click the app's native mini player glyphs first. When no native g
 exists, the theme falls back to guarded `plugin:window:minimize` / `plugin:window:close`
 Tauri calls. Those calls are not part of the documented theme API.
 
-### Settings card
-A Saturday Toon card at the top of Settings holds the picture switches and links to the
-Toon Stage and Home.
-
 ### Hand-inked cursors
 On desktop pointers the theme replaces the system cursor everywhere in the app with
 three drawn ink cursors: a paper arrow with ink outline and hard shadow, a white pointing
 glove for links and buttons, and an ink I-beam with a paper halo for text fields. Night
 Reel uses cream ink with a dark paper fill. Touch screens keep their native behaviour.
-The **Ink cursors** switch in the Settings card and on Toon Stage turns the custom
-cursors on or off.
+The **Ink cursors** switch in Toon Stage picture settings turns the custom cursors on or off.
 
 ### Hand-drawn icon pack (`registerIconPack`)
 34 replaced app icons (transport, volume, navigation, panels, library and more) drawn as
@@ -143,11 +138,11 @@ panels.
 
 | Option | Where | What it does |
 | --- | --- | --- |
-| Line boil | Settings card, Toon Stage | Wobbles the antenna, idle icon and film-leader countdown |
-| Film grain | Settings card, Toon Stage | Turns the moving paper grain on or off |
-| Doodle wallpaper | Settings card, Toon Stage | Turns the hand-drawn ink wallpaper behind the app on or off |
-| Ink cursors | Settings card, Toon Stage | Turns the hand-inked arrow, pointing glove and text cursor on or off |
-| Ink-only artwork | Settings card, Toon Stage | Shows covers in black and white instead of their original colour (off by default) |
+| Line boil | Toon Stage | Wobbles the antenna, idle icon and film-leader countdown |
+| Film grain | Toon Stage | Turns the moving paper grain on or off |
+| Doodle wallpaper | Toon Stage | Turns the hand-drawn ink wallpaper behind the app on or off |
+| Ink cursors | Toon Stage | Turns the hand-inked arrow, pointing glove and text cursor on or off |
+| Ink-only artwork | Toon Stage | Shows covers in black and white instead of their original colour (off by default) |
 | EQ style | Stage EQ | Ink bars or ink wave |
 | Paper stock | Store theme variant chips | Ink on Paper, Night Reel or Newsprint (each with its own wallpaper) |
 
@@ -163,7 +158,7 @@ Copy this folder to the LastWave plugins folder:
 ```
 
 Then open LastWave, go to the Store, find **Saturday Toon** and activate it.
-An official entry is also present in the registry at `themes/saturday-toon`.
+The marketplace registry lists an external entry at `pinakiroy695-boop/lastwave-saturday-toon`.
 
 ## Files
 
@@ -171,7 +166,7 @@ An official entry is also present in the registry at `themes/saturday-toon`.
 | --- | --- |
 | `manifest.json` | Plugin manifest (id, version, variants, entry, script) |
 | `theme.css` | Tokens, three paper stocks, app restyling, components, keyframes, motion guards |
-| `theme.js` | Doodle wallpaper, icon pack, player bar, Home card, Toon Stage, mini player, settings card, EQ engine |
+| `theme.js` | Doodle wallpaper, icon pack, player bar, Home card, Toon Stage with picture settings, mini player, EQ engine |
 | `README.md` | This file |
 
 ## What was not tested
